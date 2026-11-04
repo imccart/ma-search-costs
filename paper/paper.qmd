@@ -26,6 +26,7 @@ format:
           \newcommand{\cA}{\mathcal{A}}
           \newcommand{\cC}{\mathcal{C}}
           \newcommand{\cP}{\mathcal{P}}
+          \newcommand{\cS}{\mathcal{S}}
           \newcommand{\pl}{\Omega}
           \DeclareMathOperator{\BR}{BR}
 bibliography: BibTeX_Library.bib
@@ -41,37 +42,27 @@ biblio-style: aer
 
 # Introduction
 
-Consumers in many markets cannot evaluate every product available to them, so the products they choose depend on which ones they consider. In health insurance, where menus are long and plans differ along many dimensions, limited consideration offers one explanation for choices that are hard to reconcile with full information \citep{abaluck2011, coughlin2026}. Which plans a consumer considers depends in part on how much effort she puts into searching. It also depends on who shows plans to her, and in many insurance markets the intermediaries who show plans to consumers are paid by the insurers whose plans they sell. Less is known about how consumers' search and sellers' payments to intermediaries interact to determine what consumers consider, or about what that interaction implies for regulating intermediaries. In this paper, we study these questions in Medicare Advantage.
+Consumers who face many products often do not search among the products themselves. Instead, they consult a handful of aggregators, such as comparison websites, government plan finders, brokers, and increasingly AI assistants, each of which returns a short list of recommended products, and they choose among what the lists contain. Each aggregator ranks products in a way the consumer does not see. Some rank for a typical consumer rather than for her, and some are paid by sellers to include particular products. What a consumer considers, and therefore what she buys, depends on which aggregators she consults and on how much their lists overlap.
 
-Apart from her own search, two sources bring plans to a Medicare beneficiary's attention. The Medicare Plan Finder, run by the regulator, lists every plan sold in a county and, during our sample period, sorted that list by estimated annual cost. Insurance agents show beneficiaries the plans they are appointed to sell, and insurers pay them to do so. The two sources differ in who decides what a beneficiary sees.
+In this paper, we study how consumers search when the objects of search are aggregators rather than products, which consumers search more, and what this implies for the value of search and for paying aggregators to show particular products. We develop a model of search over aggregators and estimate its consumer side in Medicare Advantage, where beneficiaries choose among plans after consulting some combination of Medicare's Plan Finder, its handbook and telephone line, and insurance agents whom insurers pay.
 
-We study these two sources with a model of search and consideration in which insurers can pay agents for additional exposure, and we estimate the consumer side of the model with survey data on how beneficiaries search, linked to their enrollment and claims records. Medicare Advantage is one instance of a broader setting in which a free and complete listing exists alongside intermediaries whom sellers pay to present their products. The ACA Marketplaces have the same structure. HealthCare.gov lists every plan, and insurers pay commissions to agents and brokers. We write the model at that level of generality.
+In the model, each aggregator scores products by a weighted combination of a vertical component on which consumers agree and a horizontal component specific to the consumer, plus an error, and returns either a fixed number of top products or every product above a cutoff. A consumer chooses which aggregators to consult, at a cost, and considers the union of their lists. Two features of the aggregators govern her search. The first is alignment, how well an aggregator's ranking matches her own values. The second is redundancy, how much two aggregators' lists overlap.
 
-In the model, a beneficiary chooses a combination of search activities, each with its own cost. Her activities determine the probability that a given plan comes to her attention through her own search, and whether she sees the public listing. Agents reach her regardless of how she searches. Each plan enters her consideration set independently, and she chooses the best plan she considers. Beneficiaries know how many plans each source tends to show them but not which ones, so they choose how to search based on the expected value of a larger consideration set. Insurers choose how much additional exposure to buy from agents, which we call placement, at a cost that rises more than proportionally with the amount bought. We show that the resulting game among insurers has an equilibrium, give a condition under which it is unique, and derive how placement responds to insurers' margins, to the public listing, and to beneficiaries' search costs.
+Our first result concerns overlap. When aggregators make correlated errors, as they do when they draw on the same reviews or the same data, their lists overlap more, and consulting a second aggregator is worth less even though each aggregator is as good on its own as before. Our second result applies the same logic to improvements in the aggregators themselves. Making aggregators more accurate for a typical consumer improves each list but also makes the aggregators agree. Perfectly accurate aggregators return identical lists, and a consumer whose tastes depart enough from the typical consumer's is better served by two imperfect aggregators than by any number of perfect ones.
 
-We then estimate the consumer side of the model using respondents to the Medicare Current Beneficiary Survey from 2015 to 2018, linked to their Medicare enrollment and claims records. The survey records four search activities. The enrollment records give the plan each respondent chose and the plan she held the year before, and the claims records give her expected out-of-pocket cost in every plan offered in her county. A plan's Plan Finder rank measures its exposure on the public listing, and its insurer's national footprint combined with the local density of insurance agencies measures its exposure through agents. The estimated model is the special case of the theory in which placement is held at its observed level, so the theory gives the direction in which placement would respond in each counterfactual.
+Our third result concerns the market. When products differ mainly in quality, aggregators agree on which products are best, and the value of consulting a second one vanishes. When products differ mainly in how well they fit a particular consumer, a list made for a typical consumer tells her little, and the value of consulting another aggregator grows without bound. Search should therefore be more intensive in markets differentiated by fit than in markets differentiated by quality. Our fourth result concerns paid placement. When an aggregator returns a fixed number of products, a paid product takes a slot that another product would have held, and the consumer is worse off when the displaced product was better for her and appears on no other list she collects. Search limits both this harm and a seller's return to paying, because a product that appears on another list is not lost when it is displaced and is not gained when it is paid for.
 
-Our central theoretical result concerns agents who filter, meaning that they determine which plans a beneficiary sees but do not recommend among them. When agents filter, an additional plan in a beneficiary's consideration set can displace only a worse option, so placement cannot lower consumer welfare relative to less placement. Steering beneficiaries toward high-margin plans therefore lowers welfare only relative to a different allocation of the same placement. Restricting what insurers may pay agents cannot improve the plans beneficiaries end up with at a given level of search, and it can only narrow the set of plans they see.
+We estimate the consumer side of the model using respondents to the Medicare Current Beneficiary Survey from 2015 to 2018, linked to their Medicare enrollment and claims records. The survey records four search activities, which we treat as aggregators. Plan Finder ranks plans by estimated cost for a typical beneficiary, and insurance agents are a paid aggregator that every beneficiary may encounter, since the survey does not record contact with agents. The enrollment records give the plan each respondent chose and the plan she held the year before, and the claims records give her expected out-of-pocket cost in every plan offered in her county. The estimated model is the special case of the theory with threshold lists, independent errors, and beneficiaries who do not know how each aggregator ranks plans. The second and third results give predictions that we take to the data, namely that beneficiaries whom Plan Finder's ranking serves poorly should search more and that search should be more intensive in markets where plans differ in fit.
 
-The model also predicts which plans buy placement. Placement rises with a plan's value to beneficiaries, with its margin, and with how poorly the public listing exposes it. A large enough margin advantage allows a worse plan to buy more placement than a better one, and we give the exact condition, which depends on quantities the estimated model delivers.
+Our estimates are preliminary and come from an earlier specification of the consumer model. In that specification, beneficiaries weigh a dollar of premium about eight times as heavily as a dollar of expected out-of-pocket cost, and search costs fall with education and income and rise with age and dual eligibility.
 
-Public exposure also crowds out placement, because an agent who shows a beneficiary a plan she has already found on Plan Finder adds nothing to her consideration set. The equilibrium return to improving the public listing is therefore below the return computed with placement held fixed. Similarly, lower search costs lead beneficiaries to search more and to use the public listing more often, which lowers every insurer's return to placement. A decision-support counterfactual that holds placement fixed therefore overstates the welfare gain.
+Our analysis contributes to three literatures. First, we contribute to the literature on limited consideration in health insurance choice. Our analysis aligns most directly with \citet{coughlin2026}, who estimates a model of Medicare Part D plan choice under limited consideration in which non-monetary plan attributes play a central role. We share the premise that enrollment in dominated plans reflects limited consideration rather than preference. However, our analysis remains distinct from \citet{coughlin2026} in three key ways: 1) we study Medicare Advantage rather than the stand-alone Part D benefit, so beneficiaries choose among bundled medical coverage options with traditional Medicare as the alternative; 2) we identify consideration from observed search behavior, using the survey's search activities together with Plan Finder rank and agent presence, rather than from choice data alone, building on the approach of \citet{barseghyan2021} to separating choice sets from preferences; and 3) we model where consideration comes from, as the union of lists returned by the aggregators a beneficiary consults.
 
-Placement also rises with an insurer's own margin. A tighter cap on agent commissions raises every insurer's margin net of commissions by the same amount, and it raises every plan's placement when those responses are not too dispersed across plans.
+Second, we contribute to the study of search across multiple sources of information. As in \citet{chade2006}, our consumer chooses a set of options all at once, before seeing any of them, and keeps the best one realized across the set. Our options are aggregators that each return a list of products, and the value of consulting one depends on how much its list overlaps with the others. Following \citet{borgers2013}, we call two aggregators substitutes when consulting one lowers the value of consulting the other, and \citet{liang2022} show that sources whose underlying attributes have positive partial correlations are substitutes for an agent who allocates attention among them. We show that the same force operates when sources are aggregators whose errors are correlated, and that it determines who gains from search and how the value of search responds to improvements in the aggregators and to the kind of differentiation in the market.
 
-Our empirical estimates are preliminary and come from an earlier specification of the consumer model. In that specification, beneficiaries weigh a dollar of premium about eight times as heavily as a dollar of expected out-of-pocket cost, and search costs fall with education and income and rise with age and dual eligibility.
+Third, we contribute to the theory of consideration and paid prominence. The consumer side of our estimated model is the random consideration set rule of \citet{manzini2014}, in which each alternative enters the consideration set independently and the agent chooses the best considered alternative. \citet{eliaz2011} let firms' marketing determine which products a consumer considers, and \citet{goeree2008} and \citet{honka2017} estimate consideration driven by advertising. \citet{armstrong2011} study prominence bought with a per-sale commission to a salesman who steers uninformed consumers to the higher-commission product, and \citet{salz2022} estimates a market in which buyers either search sellers directly or delegate to a broker. Relative to these papers, paid placement in our model works through the length of an aggregator's list, so whether paying for placement can harm consumers depends on whether a paid product is added to a list or displaces another one, and on how many other lists a consumer collects.
 
-Our analysis contributes to two literatures. First, we contribute to the literature on limited consideration in health insurance choice. Our analysis aligns most directly with \citet{coughlin2026}, who estimates a model of Medicare Part D plan choice under limited consideration in which non-monetary plan attributes play a central role. We share the premise that enrollment in dominated plans reflects limited consideration rather than preference. However, our analysis remains distinct from \citet{coughlin2026} in three key ways: 1) we study Medicare Advantage rather than the stand-alone Part D benefit, so beneficiaries choose among bundled medical coverage options with traditional Medicare as the alternative; 2) we identify consideration from observed search behavior, using the survey's search activities together with Plan Finder rank and agent presence, rather than from choice data alone; and 3) we model the supply of consideration through insurers' payments to agents, and use that model to sign the equilibrium response in each counterfactual.
-
-\citet{barseghyan2021} show how heterogeneity in consumers' choice sets can be separated from heterogeneity in their preferences when the choice set is only partially observed, and our approach to separating consideration from preference builds on their work.
-
-Second, we contribute to the theory of consideration and paid prominence. The consumer side of our model is the random consideration set rule of \citet{manzini2014}, in which each alternative enters the consideration set independently with its own attention probability and the agent chooses the best considered alternative. They treat attention as a fixed characteristic of the agent and the alternative. Here attention depends on the consumer's search and on an insurer's purchase of placement. \citet{eliaz2011} let firms' marketing determine which products a consumer considers, through a deterministic consideration function with randomness coming only from firms' mixed strategies, and name consumer effort as an extension. \citet{goeree2008} and \citet{honka2017} estimate random consideration driven by advertising; in the latter, consumers then search optimally among the banks they are aware of. Our consumers do not direct search toward particular plans, since they do not know which plans a source will show them.
-
-On the supply side, \citet{baye2001} study a gatekeeper that firms pay to list with and consumers pay to consult. \citet{armstrong2011} study prominence bought with a per-sale commission to a salesman who steers all uninformed consumers to the higher-commission product, and discuss, for prominence sold by auction, that the firm with the highest profit per sale wins and that welfare rises when that firm is also the higher-quality one. \citet{haan2011} let firms buy the probability of being sampled first through advertising in a contest, and show that the more advertising-efficient firm advertises more and prices lower. In those models firms choose prices alongside prominence. Here premiums and benefits are fixed by the annual bid, which removes the price-dispersion equilibrium and leaves a game in continuous placement whose equilibrium we characterize across heterogeneous plans and two sources at once. \citet{salz2022} estimates a market in which buyers either search sellers directly or delegate to a broker who auctions among a fixed subset of sellers; sellers there do not pay for access. Relative to these papers, we add a game in which insurers buy exposure on top of random consideration, with free exposure through the regulator's listing alongside the purchased exposure, and consumers who choose how much to search and whether to use the listing.
-
-Our findings apply directly to current policy toward agents. A 2024 CMS rule would have fixed agent compensation at a single amount regardless of the plan chosen and prohibited contract terms with marketing organizations that could encourage steering. The rule was enjoined in July 2024 and vacated in August 2025.
-
-Our model implies that, at a given level of search, prohibiting insurers' supplemental payments to agents cannot raise consumer welfare and lowers it by the value of the consideration those payments supply. The size of that loss depends on margins and placement costs that we do not estimate, so we report it over a range of assumptions. The model also gives the direction of insurers' responses to the commission cap and to changes in how Plan Finder ranks plans.
+These results bear on two policy questions. In Medicare Advantage, a 2024 CMS rule sought to limit how insurers pay agents and was later vacated. Our results imply that the harm from paid placement depends on whether agents' lists are effectively fixed in length and on how many other sources beneficiaries consult, and that more search limits that harm. More broadly, as consumers turn to AI assistants for recommendations, improvements that make each assistant better for a typical user can leave users with unusual needs worse served by the assistants taken together, because the assistants come to agree.
 
 # Setting
 
@@ -95,166 +86,120 @@ Whether insurers may pay for favorable treatment by agents is a live question. T
 
 # Model {#sec-model}
 
+We model a consumer who learns about products by consulting aggregators, each of which returns a short list of recommended products, and who then chooses among everything on the lists she has collected. The model is written for a general product market, and Section 4 maps it onto Medicare Advantage.
+
 ## Environment
 
-A market contains $J\geq2$ Medicare Advantage plans, indexed $j=1,\dots,J$, each offered by a different insurer, and consumers indexed by $i$ with weights $w_i>0$ that sum to one. In the application, a market is a county-year, a consumer is a beneficiary-year, and the weights are survey weights. Consumer $i$'s utility from option $j$ is $u_{ij}=v_{ij}+\varepsilon_{ij}$, where $\varepsilon_{ij}$ is i.i.d.\ type I extreme value, and we write $e_{ij}\equiv\exp(v_{ij})$.
+\paragraph{Products and preferences.}
+A market contains $J\geq2$ products, indexed $j=1,\dots,J$, and consumers indexed by $i$ with weights $w_i>0$ that sum to one. Consumer $i$'s utility from product $j$ is $u_{ij}=v_{ij}+\varepsilon_{ij}$, where $\varepsilon_{ij}$ is i.i.d.\ type I extreme value, and we write $e_{ij}\equiv\exp(v_{ij})$. Each consumer also has a default set $D_i$ of options she considers without searching, such as a product she already owns or an outside option. Because choice is logit, these options enter every expression below only through $e_{i0}\equiv\sum_{k\in D_i}e_{ik}$. We decompose the systematic part of utility as
+$$
+v_{ij}=\mu_j+\eta_{ij},
+$$
+where $\mu_j$ is a vertical component on which all consumers agree and $\eta_{ij}$ is a horizontal component, consumer $i$'s fit with product $j$. The consumer chooses the option with the highest utility in her consideration set $\cC_i$, which always contains $D_i$, so her realized value from a consideration set is $\log\bigl(e_{i0}+\sum_{j\in\cC_i\setminus D_i}e_{ij}\bigr)$, up to Euler's constant.
 
-A consumer always considers traditional Medicare and, if she was enrolled in a Medicare Advantage plan the previous year, that plan. We call these options her default set $D_i$ and the plan she held the previous year her current plan. Every other plan available in the market may or may not enter her consideration set, depending on how she searches and on how much exposure the plan receives. We write $\pl_i$ for the plans available in the market other than her current plan, and $J_i\equiv|\pl_i|$. She chooses the option with the highest utility in her consideration set $\cC_i$, which always contains $D_i$. Because choice within the consideration set is logit, the default options enter every expression below only through their sum $e_{i0}\equiv\sum_{k\in D_i}e_{ik}$, and we also write $E_i\equiv\sum_{j\in\pl_i}e_{ij}$.
+\paragraph{Aggregators.}
+A consumer can consult any of $S$ aggregators, indexed $s\in\cS=\{1,\dots,S\}$. Aggregator $s$ assigns each product a score
+\begin{equation}\label{eq:score}
+r_{sij}=\alpha_s\mu_j+\beta_s\eta_{ij}+\xi_{sj}+\pi_{sj}
+\end{equation}
+and returns a list $L_{si}$ of the products with the highest scores. The weights $\alpha_s\geq0$ and $\beta_s\geq0$ describe what the aggregator ranks on. An aggregator with $\beta_s=0$ ranks products for a typical consumer, and one with $\beta_s>0$ personalizes its ranking. The term $\xi_{sj}$ is the aggregator's error in assessing product $j$. These errors can be correlated across aggregators, as they are when aggregators draw on the same reviews or the same training data. The term $\pi_{sj}\geq0$ is paid placement, the boost an aggregator gives product $j$ because its seller pays for it, and $\pi_{sj}=0$ for every product at an unpaid aggregator. The consumer observes the lists but not the scores, weights, or payments behind them.
 
-\paragraph{How plans come to a consumer's attention.}
-A plan can come to a consumer's attention in three ways, namely through her own search activities, through the regulator's public listing, and through an insurance agent. The consumer chooses a search profile $p$ from a finite set $\cP$. In the application, a search profile is a combination of the five search activities the survey records (seeking information about Medicare, visiting Medicare.gov, calling 1-800-Medicare, and reading the \emph{Medicare \& You} handbook), which gives 24 search profiles. A search profile matters in two ways. First, it determines $s_i(p)\in[0,1)$, the probability that any given plan in $\pl_i$ comes to her attention through her own search activities, which we call her search exposure. All four activities contribute to $s_i(p)$, each with its own weight (Section 4). Second, it determines whether she sees the public listing, which we write $R(p)\in\{0,1\}$; in the application, $R(p)=1$ when the search profile includes a visit to Medicare.gov. A consumer who sees the listing notices plan $j$ on it with probability $q_{Rj}\in[0,1)$, which the regulator sets through the order of the listing. Agents reach every consumer, whatever her search profile, because the survey does not record contact with agents. An agent brings plan $j$ to her attention with probability $q^B_j\equiv q_B(a_0+a_j)$. Here $q_B\in(0,1]$ measures how widely agents reach consumers, $a_0\in[0,1)$ is the exposure an agent gives any plan whose insurer pays the standard commission, and $a_j\in[0,A)$, with $A\equiv1-a_0$, is the additional exposure that insurer $j$ buys. We call $a_j$ the plan's placement.
+We consider two rules for the length of a list. Under a \emph{fixed-length list}, aggregator $s$ returns the $K_s$ products with the highest scores. Under a \emph{threshold list}, it returns every product whose score exceeds a cutoff $\tau_s$, so the number of products it returns varies. The distinction matters for paid placement. On a fixed-length list, a paid product takes a slot that another product would otherwise have held, whereas on a threshold list a paid product is added without removing any other.
 
-\begin{assumption}[Independent inclusion]\label{as:inclusion}
-For a consumer $i$ using search profile $p$, plan $j\in\pl_i$ enters the consideration set with probability
+\paragraph{Alignment and redundancy.}
+Two features of the aggregators govern how consumers search. To define them, we treat the components of values and scores as jointly normal across products, with $\mu_j\sim N(0,\sigma_\mu^2)$, $\eta_{ij}\sim N(0,\sigma_{\eta i}^2)$, and $\xi_{sj}\sim N(0,\sigma_s^2)$, mutually independent except that $\mathrm{corr}(\xi_{sj},\xi_{s'j})=\phi_{ss'}$, and with no paid placement. The variance $\sigma_{\eta i}^2$ measures how far consumer $i$'s tastes depart from those of a typical consumer. The \emph{alignment} of aggregator $s$ with consumer $i$ is the correlation between its scores and her values,
+\begin{equation}\label{eq:align}
+\theta_{si}\equiv\mathrm{corr}(r_{sij},v_{ij})=\frac{\alpha_s\sigma_\mu^2+\beta_s\sigma_{\eta i}^2}{\sqrt{(\sigma_\mu^2+\sigma_{\eta i}^2)(\alpha_s^2\sigma_\mu^2+\beta_s^2\sigma_{\eta i}^2+\sigma_s^2)}},
+\end{equation}
+and the \emph{redundancy} of aggregators $s$ and $s'$ for consumer $i$ is the correlation between their scores,
+\begin{equation}\label{eq:redund}
+\varrho_{ss'i}\equiv\mathrm{corr}(r_{sij},r_{s'ij})=\frac{\alpha_s\alpha_{s'}\sigma_\mu^2+\beta_s\beta_{s'}\sigma_{\eta i}^2+\phi_{ss'}\sigma_s\sigma_{s'}}{\sqrt{(\alpha_s^2\sigma_\mu^2+\beta_s^2\sigma_{\eta i}^2+\sigma_s^2)(\alpha_{s'}^2\sigma_\mu^2+\beta_{s'}^2\sigma_{\eta i}^2+\sigma_{s'}^2)}}.
+\end{equation}
+Alignment measures how well an aggregator's list serves the consumer on its own. Redundancy measures how much two aggregators' lists overlap, and therefore how little a second aggregator adds once she has consulted the first. Both depend on the vertical and horizontal variances, which is how differentiation in the market enters her search problem. An aggregator that ranks for a typical consumer is less aligned with a consumer whose horizontal variance is large, so the same aggregator can serve one consumer well and another poorly.
+
+\paragraph{Search.}
+Consumer $i$ chooses which aggregators to consult before seeing any list. Consulting the set $A\subseteq\cS$ costs her $c_i\sum_{s\in A}k_s$, where $c_i>0$ is her search cost and $k_s\geq0$ is the effort aggregator $s$ requires, and gives her the consideration set
+\begin{equation}\label{eq:cset}
+\cC_i(A)=D_i\cup\bigcup_{s\in A}L_{si}.
+\end{equation}
+Comparing products across lists is free once she has collected them. Her realized benefit from consulting $A$ is $V_i(A)\equiv\E\bigl[\log\bigl(e_{i0}+\sum_{j\in\cC_i(A)\setminus D_i}e_{ij}\bigr)\bigr]$, with the expectation taken over the lists. She evaluates each set of aggregators by the benefit she expects from it, $\hat V_i(A)$, and chooses $A$ to maximize $\hat V_i(A)-c_i\sum_{s\in A}k_s+\sigma_A\zeta_{iA}$, where $\zeta_{iA}$ is i.i.d.\ type I extreme value across sets and $\sigma_A>0$.
+
+The perceived benefit depends on what she knows about the aggregators, and we consider two benchmarks. An \emph{informed} consumer knows the joint distribution of scores and values, so $\hat V_i(A)=V_i(A)$ and her search responds to alignment and redundancy. A \emph{naive} consumer knows how many products each aggregator returns but not how it chooses them, and treats each list as a random draw from the available products. Her perceived benefit then depends on the expected length of each list and not on alignment or redundancy. A consumer who asks AI assistants for recommendations without knowing how any of them ranks products is close to the naive benchmark.
+
+\paragraph{The estimated model as a special case.}
+The consumer model we estimate in Section 4 is a special case of this environment. Suppose every aggregator uses a threshold list and its errors are independent across products and of other aggregators' errors. Then product $j$ appears on aggregator $s$'s list with a probability $q_{sj}$ that depends only on that product's attributes, independently across products and aggregators, and it enters the consideration set of a consumer who consults $A$ with probability
 \begin{equation}\label{eq:rho}
-\rho_{ij}(p,a_j)=1-\chi_{ipj}\bigl(1-q^B_j\bigr),\qquad \chi_{ipj}\equiv\bigl(1-s_i(p)\bigr)\bigl(1-q_{Rj}R(p)\bigr)\in(0,1],
+\rho_{ij}(A)=1-\prod_{s\in A}\bigl(1-q_{sj}\bigr).
 \end{equation}
-independently across plans.
-\end{assumption}
+Section 4 treats the survey's search activities as aggregators. Medicare.gov's Plan Finder is an aggregator that ranks plans by estimated cost for a typical beneficiary, so $\beta_s=0$. Insurance agents are a paid aggregator that every beneficiary consults, because the survey does not record contact with agents. The remaining activities are aggregators whose inclusion probabilities do not vary across plans. Beneficiaries are naive in the sense above. The general environment adds fixed-length lists, informed consumers, and correlated errors, which the results below use and the estimation does not.
 
-A plan stays out of the consumer's consideration set only if her own search, the public listing, and agents all miss it. The term $\chi_{ipj}$ is the probability that her own search and the public listing both miss plan $j$.
+## Overlap between aggregators
 
-This probability matters for insurers. An agent who shows a consumer plan $j$ changes her consideration set only if she has not already found the plan another way, so placement is worth less for plans that consumers are likely to find on their own.
+We say that two aggregators are substitutes for a consumer when consulting one lowers the value of consulting the other, and complements when it raises it. Following \citet{borgers2013}, who define these terms for signals used in any decision problem, aggregators $s$ and $s'$ are substitutes for consumer $i$ if
+$$
+V_i(\{s,s'\})-V_i(\{s\})\leq V_i(\{s'\})-V_i(\emptyset),
+$$
+and complements if the inequality is reversed. We apply the definition to the one decision our consumer faces, the choice of a product from her consideration set. Throughout this section, paid placement is zero.
 
-\paragraph{Insurers.}
-\begin{assumption}[Placement cost]\label{as:cost}
-Insurer $j$ earns a margin $m_j>0$ per enrollee, net of the standard per-enrollment commission, and pays $C(a_j)$ for supplemental placement $a_j$, where $C:[0,A)\to\mathbb R_+$ is twice continuously differentiable with $C(0)=C'(0)=0$, $C''(a)\geq\gamma_C>0$, and $\lim_{a\to A}C'(a)=\infty$.
-\end{assumption}
+The first result concerns overlap. Aggregators make correlated errors when they rely on the same reviews or the same data, and $\phi_{ss'}$ measures how often they make the same mistakes. Raising $\phi_{ss'}$ while holding each aggregator's error variance fixed leaves the distribution of each aggregator's list unchanged, so each aggregator is worth the same on its own, and changes only how much the two lists overlap.
 
-We take margins as given when insurers choose placement, because premiums and benefits are set in the annual bid before the plan year begins.
-
-The margin is measured net of the standard commission. CMS caps that commission, and an insurer pays it at the same rate on every enrollment an agent makes, so the commission gives an agent no reason to favor one plan over another. It enters the model only through margins, and a tighter cap raises every insurer's margin by the same amount.
-
-By contrast, insurers' administrative and bonus payments to agents differ across insurers, and we treat them as the cost of placement. The 2024 rule sought to restrict these payments. We write $h\equiv(C')^{-1}$, a continuously differentiable, strictly increasing bijection from $\mathbb R_+$ onto $[0,A)$ with $h(0)=0$ and $0<h'\leq1/\gamma_C$.
-
-\paragraph{Beliefs and the choice of search profile.}
-Consumer $i$ has a search cost $c_i>0$, and search profile $p$ costs her $c_ik(p)$, where $k(p)\geq0$ adds up the costs of the activities in the plan. She does not know in advance which plans her search will turn up. She therefore evaluates each search profile by the benefit she expects from it.
-
-\begin{assumption}[Size-only beliefs]\label{as:naive}
-Consumer $i$ believes that the public listing brings each plan in $\pl_i$ to her attention with a common probability $\bar q_{iR}$, and that agents do so with a common probability $\bar q_{iB}$, independently across plans and sources. Under search profile $p$, she therefore expects each plan in $\pl_i$ to enter her consideration set with probability
-\begin{equation}\label{eq:kappa}
-\hat\rho_i(p)=1-\bigl(1-s_i(p)\bigr)\bigl(1-\bar q_{iR}R(p)\bigr)\bigl(1-\bar q_{iB}\bigr).
-\end{equation}
-Her perceived benefit is $\hat V_i(p)\equiv\E[\log(e_{i0}+\sum_{j\in\hat{\cC}}e_{ij})]$ with $\hat{\cC}\subseteq\pl_i$ drawn under \eqref{eq:kappa}. She chooses $p$ to maximize $\hat V_i(p)-c_ik(p)+\sigma_p\eta_{ip}$, where $\eta_{ip}$ is i.i.d.\ type I extreme value across plans and $\sigma_p>0$, so that the probability of search profile $p$ is the logit $\mu_{ip}$. The perceived rates $(\bar q_{iR},\bar q_{iB})$ do not depend on insurers' placement $a$.
-\end{assumption}
-
-Under this assumption, a consumer knows roughly how many plans each source brings to her attention but does not know which ones. In particular, she does not anticipate that the plans an agent shows her are those whose insurers bought placement. Consumers do not observe placement, so no single insurer can change how consumers search, and each insurer therefore takes the search-profile probabilities $\mu_{ip}$ as given.
-
-\paragraph{Timing and equilibrium.}
-Insurers choose placement simultaneously. Consumers choose search profiles given their perceived rates, consideration sets are drawn according to \eqref{eq:rho}, and each consumer chooses the best option she considers. Given perceived rates, an \emph{equilibrium} is a placement profile $a^*\in[0,A)^J$ such that each $a_j^*$ maximizes insurer $j$'s profit given $a^*_{-j}$ and the search-profile probabilities $\mu$.
-
-An equilibrium is \emph{belief-consistent} if each consumer's perceived rates equal the actual average exposure across the plans in $\pl_i$,
-\begin{equation}\label{eq:consistent}
-\bar q_{iR}=\frac1{J_i}\sum_{j\in\pl_i}q_{Rj},\qquad\bar q_{iB}=\frac1{J_i}\sum_{j\in\pl_i}q^B_j\qquad\text{for every }i.
-\end{equation}
-Under belief consistency, a consumer's expectation of how many plans each source shows her is correct for each source taken alone. A consumer who uses both the listing and agents, however, faces an expected consideration-set size that differs from what she perceives, because she treats the two sources as showing plans independently of each other. The difference equals $-(1-s_i(p))\,J_i$ times the covariance between $q_{Rj}$ and $q^B_j$ across the plans in $\pl_i$.
-
-When plans that rank low on the listing get more exposure through agents, this covariance is negative, and her set is larger than she expects. We return to the sign of this covariance below.
-
-## Demand and placement
-
-Fix consumer $i$, search profile $p$, and profile $a$. For $j\in\pl_i$ the probability that $i$ chooses $j$ is
-\begin{equation}\label{eq:pj}
-P_{ij}(p,a)=\rho_{ij}(p,a_j)\,\phi_{ij}(p,a_{-j}),\qquad\phi_{ij}(p,a_{-j})\equiv\E\bigl[g_{ij}(S_{i,-j})\bigr],
-\end{equation}
-with $g_{ij}(S)\equiv e_{ij}/(e_{i0}+e_{ij}+S)$ and $S_{i,-j}\equiv\sum_{k\in\pl_i\setminus\{j\}}I_ke_{ik}$, where the $I_k$ are independent Bernoulli with success probabilities $\rho_{ik}(p,a_k)$. The factorization follows from independence across plans. The term $\phi_{ij}$ is the probability that plan $j$ is chosen conditional on being considered; it depends on rivals' placement and not on $a_j$. Demand for plan $j$ from consumers for whom it is not the current plan is $D_j(a)=\sum_{i:\,j\in\pl_i}w_i\sum_p\mu_{ip}P_{ij}(p,a)$. The insurer's current enrollees add a term that does not depend on $a_j$, which we omit. Profit is $\pi_j(a)=m_jD_j(a)-C(a_j)$.
-
-\begin{lemma}[Demand is affine in own placement]\label{lem:linear}
-Under Assumptions \ref{as:inclusion} and \ref{as:naive}, $D_j(a)=\alpha_j(a_{-j})+\Phi_j(a_{-j})\,a_j$ with
-\begin{equation}\label{eq:beta}
-\Phi_j(a_{-j})=q_B\sum_{i:\,j\in\pl_i}w_i\sum_p\mu_{ip}\,\chi_{ipj}\,\phi_{ij}(p,a_{-j})\in(0,q_B].
-\end{equation}
-Insurer $j$ has a unique best response $\BR_j(a_{-j})=h\bigl(m_j\Phi_j(a_{-j})\bigr)\in(0,A)$, continuously differentiable in $a_{-j}$.
-\end{lemma}
-
-The first-order condition $C'(a_j^*)=m_j\Phi_j(a_{-j}^*)$ is the placement rule. The marginal return to placement is the margin times the probability that a consumer who has not already seen the plan through her own search or the public listing chooses it when an agent shows it to her. Consumer value enters only through $\phi_{ij}$.
-
-\begin{proposition}[Existence and uniqueness]\label{prop:eq}
-Under Assumptions \ref{as:inclusion}--\ref{as:naive}, for any perceived rates an equilibrium exists and every equilibrium is interior, and a belief-consistent equilibrium exists. Placement choices are strategic substitutes. For $k\neq j$, $\partial\BR_j/\partial a_k\leq0$ and $|\partial\BR_j/\partial a_k|\leq(m_jq_B^2/\gamma_C)\bar\Lambda_{jk}$, where $\bar\Lambda_{jk}\equiv\max_i e_{ij}e_{ik}/\bigl((e_{i0}+e_{ij})(e_{i0}+e_{ij}+e_{ik})\bigr)$ over consumers with $j,k\in\pl_i$. If
-\begin{equation}\label{eq:r}
-r\equiv\max_j\frac{m_jq_B^2}{\gamma_C}\sum_{k\neq j}\bar\Lambda_{jk}<1,
-\end{equation}
-the equilibrium given perceived rates is unique and best-response iteration converges to it.
+\begin{proposition}[Overlap]\label{prop:overlap}
+Suppose aggregators use threshold lists and their errors are jointly normal and independent across products. Raising $\phi_{ss'}$, holding error variances fixed,
+(i) leaves $V_i(A)$ unchanged for every set $A$ that does not contain both $s$ and $s'$;
+(ii) lowers every product's probability of entering $\cC_i(A)$, and therefore lowers $V_i(A)$, for every set $A$ that contains both; and
+(iii) makes $s$ and $s'$ stronger substitutes for every consumer.
 \end{proposition}
 
-The condition $r<1$ requires placement costs to be convex enough relative to margins and to the reach of agents, and $\sum_k\bar\Lambda_{jk}$ is small when consumers' defaults are attractive relative to the plans.
+A product stays out of the consideration set only if every aggregator the consumer consults misses it. When two aggregators' errors are more correlated, a product that one of them misses is more likely to be missed by the other as well. The union of their lists is therefore smaller, even though each list is the same on its own, and the second aggregator adds fewer products the consumer has not already seen.
 
-## Placement and consumer welfare
+How consumers respond depends on what they know. An informed consumer's perceived benefit from consulting both aggregators falls with overlap, so she is less likely to consult both. A naive consumer does not see the overlap, so her search does not change, but she gains less from it than she expects. A consumer who treats several AI assistants as independent opinions, when the assistants draw on the same data, searches as if each additional assistant added more than it does.
 
-Realized welfare for consumer $i$ under search profile $p$ is $V_i(p,a)\equiv\E[\log(e_{i0}+\sum_{j\in\cC}e_{ij})]$ with $\cC$ drawn under \eqref{eq:rho}, up to the Euler constant. Aggregate realized consumer welfare is
-\begin{equation}\label{eq:W}
-W(a)\equiv\sum_iw_i\sum_p\mu_{ip}\bigl[V_i(p,a)-c_ik(p)\bigr].
-\end{equation}
+## Better aggregators and the value of search
 
-\begin{proposition}[Welfare is monotone in placement]\label{prop:mono}
-Under Assumptions \ref{as:inclusion} and \ref{as:naive}, $W$ is nondecreasing in every $a_j$, and strictly increasing in $a_j$ whenever $j\in\pl_i$ for some consumer. In particular, for any equilibrium $a^*$, realized welfare is weakly higher than when supplemental placement is prohibited and only baseline exposure $a_0$ remains.
+Proposition \ref{prop:overlap} takes each aggregator's quality as given. The second result asks what happens when quality improves, and it turns on the same force, since accuracy toward a typical consumer makes aggregators agree much as correlated errors do. Consider a group of aggregators that rank for a typical consumer in the same way, so that each has $\beta_s=0$ and the same weight $\alpha_s=\alpha>0$ on the vertical component, and that differ only through their errors. Lowering the common error variance $\sigma^2$ makes each aggregator's list better for a typical consumer, and it also makes the aggregators agree with one another, since their scores become dominated by the component they share.
+
+\begin{proposition}[Accuracy and agreement]\label{prop:accuracy}
+Suppose a group of aggregators have $\beta_s=0$, a common weight $\alpha>0$, fixed-length lists of a common length $K<J$, a common error variance $\sigma^2$, and pairwise error correlation $\phi<1$.
+(i) When $\sigma=0$, every aggregator in the group returns the same list, so consulting more than one adds nothing, and for a consumer with $\sigma_{\eta i}=0$ that list is the best list of length $K$ she could receive.
+(ii) When $\sigma>0$, the union of two aggregators' lists contains more than $K$ products with positive probability.
+(iii) For every $\sigma>0$, there is a $\bar\sigma_\eta$ such that every consumer with $\sigma_{\eta i}>\bar\sigma_\eta$ realizes more from consulting two aggregators with error variance $\sigma^2$ than from consulting any number of aggregators with $\sigma=0$.
 \end{proposition}
 
-Proposition \ref{prop:mono} holds because agents in this model filter. They decide which plans a consumer sees and do not recommend among them. A plan that enters a consideration set can only displace a worse option. Steering, in the sense of placement tilted toward high-margin plans, therefore lowers welfare only relative to a different allocation of placement, never relative to less placement, and under Assumption \ref{as:naive} search behavior does not respond to $a$, so there is no other channel. If agents also recommended among the plans they show, the monotonicity would fail; \citet{armstrong2011} study that channel.
+Accuracy helps a consumer whose tastes match those of a typical consumer, since a perfectly accurate aggregator shows her the best products available. Accuracy toward a typical consumer is also what makes aggregators agree, however, and when they agree, a second aggregator shows her nothing new. A consumer whose tastes depart enough from the typical consumer's gains little from accuracy she does not share, and she loses the variety of products that the aggregators' disagreements put in front of her. For her, two imperfect aggregators are worth more than any number of perfect ones.
 
-## Which plans buy placement
+The proposition also identifies who gains most from consulting more than one aggregator, namely consumers whose tastes depart most from those of the consumer the aggregators rank for. The same logic applies when several AI assistants converge on the same rankings. Improvements that make each assistant better for a typical user can leave users with unusual needs worse served by the assistants taken together.
 
-Write $j\succeq k$ if $e_{ij}\geq e_{ik}$ for every consumer with $j,k\in\pl_i$, $m_j\geq m_k$, $q_{Rj}\leq q_{Rk}$, and no consumer is currently enrolled in plan $j$; write $j\succ k$ if in addition one of the first three holds strictly, where strictness in value means $e_{ij}>e_{ik}$ for some consumer with $j,k\in\pl_i$ and strictness in public exposure requires some consumer with $j,k\in\pl_i$ and $\mu_{ip}>0$ for a search profile $p$ with $R(p)=1$. The last condition is needed because a plan's current enrollees consider it regardless of placement, so they raise only the rival's return to placement. Current enrollees of plan $k$ therefore reinforce the ordering, while current enrollees of plan $j$ would work against it.
+## Differentiation and search
 
-\begin{proposition}[Ordering of placement]\label{prop:order}
-Under Assumptions \ref{as:inclusion}--\ref{as:naive}, there exists an equilibrium in which $a_j^*\geq a_k^*$ whenever $j\succeq k$. If $r<1$, the unique equilibrium satisfies $a_j^*>a_k^*$ whenever $j\succ k$.
+Propositions \ref{prop:overlap} and \ref{prop:accuracy} hold the market fixed and vary the aggregators. The third result holds the aggregators fixed and varies the market. Vertical differentiation, measured by $\sigma_\mu^2$, is variation in quality on which consumers agree. Horizontal differentiation, measured by $\sigma_{\eta i}^2$, is variation in how well products fit a particular consumer. Both raise the stakes of choosing well, but they have opposite effects on the value of consulting a second aggregator.
+
+\begin{proposition}[Differentiation]\label{prop:diff}
+Consider two aggregators $s$ and $s'$ that satisfy the conditions of Proposition \ref{prop:accuracy} with $\sigma>0$.
+(i) As vertical differentiation grows, the value of consulting the second aggregator vanishes: $V_i(\{s,s'\})-V_i(\{s\})\to0$ as $\sigma_\mu\to\infty$, for every $\sigma_{\eta i}$.
+(ii) As horizontal differentiation grows, the value of consulting the second aggregator grows without bound: $V_i(\{s,s'\})-V_i(\{s\})\to\infty$ as $\sigma_{\eta i}\to\infty$, for every $\sigma_\mu$.
+(iii) For an informed consumer, the probability of consulting both aggregators relative to consulting $s$ alone tends to $\exp(-c_ik_{s'}/\sigma_A)$ under (i) and to infinity under (ii).
 \end{proposition}
 
-\begin{corollary}[Exact steering condition]\label{cor:steer}
-In any equilibrium, $a_k^*>a_j^*$ if and only if $m_k/m_j>\Phi_j(a^*_{-j})/\Phi_k(a^*_{-k})$, the ratio of the two plans' exposure-weighted conditional win probabilities.
-\end{corollary}
+When products differ mainly in quality, aggregators agree on which products are best, so their lists coincide and the second list repeats the first. When products differ mainly in fit, an aggregator that ranks for a typical consumer tells a particular consumer little about which products suit her. What she gains from search is then variety, and each additional list puts products in front of her that she has not yet seen.
 
-Placement rises with consumer value, with margin, and with how poorly the public listing exposes the plan. The first force is the one \citet{armstrong2011} discuss when prominence is auctioned; the second is steering; the third arises because an agent adds a plan to a consumer's set only if she has not already found it on the public listing. The two can conflict, and Corollary \ref{cor:steer} gives the condition under which margin wins. The ratio $\Phi_j/\Phi_k$ is an equilibrium object, but the redesigned consumer model, once estimated, delivers it directly, since $\phi$ is the choice probability conditional on consideration and $\chi$ is built from the estimated exposures. If plans that are dominated in the mean-variance sense have higher margins, the corollary gives the condition under which agents place them more.
+An informed consumer responds accordingly. As vertical differentiation grows, she consults the second aggregator only as often as her taste for search alone would lead her to, and as horizontal differentiation grows, she almost always consults it. Holding the stakes of choice fixed, search should therefore be more intensive in markets where products differ in fit than in markets where they differ in quality. A naive consumer, by contrast, does not see that aggregators agree when products differ in quality. She values a second list for the variety she expects from it in either kind of market, so in markets differentiated by quality she searches more than the second list is worth.
 
-## Comparative statics and policy
+## Paid placement
 
-Perceived rates are held fixed throughout this subsection. Comparative statics run through the Jacobian $\Jac(a)$ of the best-response map, which has zero diagonal and nonpositive off-diagonal entries with $\|\Jac\|_\infty\leq r$. When $r<1$ the equilibrium is continuously differentiable in any parameter $\theta$ that enters $\BR$ smoothly, with $\partial a^*/\partial\theta=(I-\Jac)^{-1}\,\partial\BR/\partial\theta$. The vector $v\equiv\partial\BR/\partial\theta$ collects the direct effects, namely how each insurer would respond holding rivals fixed.
+The results so far assume that aggregators rank products only on their assessment of them. The last result adds sellers who pay for placement, and it is here that the length of a list matters. A payment raises a product's score through $\pi_{sj}$, and whether that can hurt a consumer depends on how long the aggregator's list is.
 
-\begin{lemma}[Equilibrium versus direct effects]\label{lem:ge}
-Suppose $r<1$ and let $x=(I-\Jac)^{-1}v$. Then (i) $\|x-v\|_\infty\leq\frac{r}{1-r}\|v\|_\infty$; (ii) if $v\geq0$ and $\min_jv_j\geq r\max_jv_j$ then $x\geq0$, and if $v\leq0$ and $\min_j|v_j|\geq r\max_j|v_j|$ then $x\leq0$; (iii) if $v$ has a single nonzero entry $v_j$, then $x_j$ has the sign of $v_j$ and $|x_j|\geq|v_j|/(1+r^3)$.
-\end{lemma}
-
-The condition in (ii) says that direct effects are not too dispersed across plans relative to the strength of strategic interaction; it holds for every $r<1$ when direct effects are equal, and it fails when some plan's direct effect is close to zero, since that plan can gain from its rivals' retreat. The two-plan case $x_1=(v_1-rv_2)/(1-r^2)$ shows it cannot be weakened.
-
-\begin{proposition}[Margins and the commission cap]\label{prop:margin}
-Suppose $r<1$. Then $\partial a_j^*/\partial m_j>0$ for every $j$. A tighter binding cap on the standard commission, holding $a_0$ and $q_B$ fixed, raises every net margin by the same amount, with direct effects $v_j=h'(m_j\Phi_j)\Phi_j>0$, and weakly raises every plan's placement whenever $\min_jv_j\geq r\max_jv_j$.
+\begin{proposition}[Paid placement]\label{prop:paid}
+Suppose a payment raises product $j$ onto aggregator $s$'s list, and consider a consumer who consults a set $A$ that contains $s$.
+(i) If $s$ uses a threshold list, the payment does not lower her realized value.
+(ii) If $s$ uses a fixed-length list, the payment moves $j$ onto the list in place of the product $k$ that it displaces. Her realized value falls only if $k$ is on no other list in $A$, and when neither $j$ nor $k$ is on another list in $A$, it falls if and only if $e_{ik}>e_{ij}$.
+(iii) Under either rule, the payment adds $j$ to her consideration set only if $j$ is on no other list in $A$.
 \end{proposition}
 
-\begin{proposition}[Public exposure crowds out placement]\label{prop:crowd}
-Suppose some consumer with $j\in\pl_i$ uses the public listing with positive probability. Holding rivals fixed, $\partial\BR_j/\partial q_{Rj}<0$ and $\partial\BR_k/\partial q_{Rj}\leq0$ for every $k\neq j$. Suppose $r<1$ and let $v\equiv\partial\BR/\partial q_{Rj}$. At every value of $q_{Rj}$ at which $\min_k|v_k|\geq r\max_k|v_k|$, $\partial a_k^*/\partial q_{Rj}\leq0$ for every $k$ and
-\begin{equation}\label{eq:regret}
-\frac{dW(a^*(q_R))}{dq_{Rj}}\;\leq\;\frac{\partial W}{\partial q_{Rj}}\Big|_{a=a^*}.
-\end{equation}
-\end{proposition}
+On a threshold list, a paid product is added to what the consumer would have seen anyway, and an additional option can only help a consumer who chooses the best option she considers. On a fixed-length list, a paid product takes a slot from another product, and the consumer is worse off when the product it pushes out was better for her and she would not have seen it elsewhere. Search limits this harm, because a displaced product that appears on another list she collects is not lost. Search also limits the return to paying, because a slot shown to a consumer who would have found the product on another list does not add it to her consideration set.
 
-The direct effect on insurer $j$ works through $\chi_{ipj}$. Raising $q_{Rj}$ lowers $\chi_{ipj}$ for every consumer who uses the public listing, so fewer of the consumers an agent could show plan $j$ to are seeing it for the first time. The direct effect on rivals is the substitutes effect. Inequality \eqref{eq:regret} is what the curation counterfactual in Section 6 needs. A regulator who improves plan $j$'s exposure on the public listing raises welfare directly and, by lowering placement, forgoes part of that gain. Plan Finder's default order was by estimated cost, so $q_{Rj}$ rises with a plan's value to a typical consumer, and Proposition \ref{prop:order} then has two of its three forces pulling in opposite directions. Value raises placement through $\phi$ and lowers it through $\chi$. Corollary \ref{cor:steer} gives the exact condition for the second force to win; for two plans with equal margins, $e_1>e_2$, and $q_{R1}\geq q_{R2}$, a sufficient condition is
-\begin{equation}\label{eq:tilt}
-\bigl[\bar\mu_0+\bar\mu_R(1-q_{R2})\bigr]\frac{e_2}{e_0+e_1+e_2}\;>\;\bigl[\bar\mu_0+\bar\mu_R(1-q_{R1})\bigr]\frac{e_1}{e_0+e_1},
-\end{equation}
-where $\bar\mu_R$ is the share of search profiles using the public listing and $\bar\mu_0=1-\bar\mu_R$, for a single consumer type with $s=0$. When the ranking gap is large and most consumers use the public listing, most consumers an agent reaches already see the better plan, and the insurer of the worse plan has more to gain from paying to be shown. The cross-plan covariance between $q_{Rj}$ and $q^B_j$ is therefore negative in this case. Under belief consistency, the true expected size of a consumer's combined consideration set then exceeds the size she perceives.
+Although we do not state it formally, the logic of Proposition \ref{prop:overlap} also suggests that paid aggregators overlap with one another. Sellers with high margins buy slots on every aggregator that sells them, so payments act as a component of the score that paid aggregators share, much like the correlated errors in Proposition \ref{prop:overlap}. A consumer who consults several paid aggregators therefore sees the same paid products repeatedly, and an unpaid aggregator adds more to her consideration set than another paid one would.
 
-\paragraph{Decision support.}
-Our main counterfactual lowers search costs, which changes the search profiles consumers choose. When the change moves consumers toward profiles with higher search exposure or toward profiles that include the public listing, it raises $1-\chi_{ipj}$, the probability that a consumer finds plan $j$ without an agent, and so lowers every insurer's return to placement. A lower search cost need not move every consumer in this direction, since it also makes cheaper profiles relatively more attractive to some consumers, and the proposition below applies only to shifts that do.
-
-\begin{proposition}[Decision support and placement]\label{prop:ds}
-Fix perceived rates. Suppose search-profile shares change from $\mu$ to $\mu'$ such that, for every consumer, $\mu'_i$ is obtained from $\mu_i$ by moving mass from profiles $p$ to profiles $p'$ with $s_i(p')\geq s_i(p)$ and $R(p')\geq R(p)$. Then every $\Phi_j$ weakly falls at any fixed $a$, so every direct effect on placement is nonpositive. If $r<1$ and the direct effects $v\leq0$ satisfy $\min_j|v_j|\geq r\max_j|v_j|$ along the path from $\mu$ to $\mu'$, then equilibrium placement weakly falls for every plan, and the change in realized welfare is no larger than the change computed holding placement fixed at its initial equilibrium level. A consumer whose search profile does not change has weakly lower realized benefit after the change than she would at the initial placement.
-\end{proposition}
-
-A proportional cut in every consumer's search cost lowers the cost of every activity, but whether the resulting shift in search profiles satisfies the proposition's condition depends on the parameters. The counterfactual therefore computes the actual shift for each consumer and applies the proposition only where the condition holds. Section 6 reports both the fixed-placement welfare change, which the estimated model delivers, and the sign of the omitted equilibrium term, which the proposition delivers.
-
-## Perceived and realized benefits
-
-Under Assumption \ref{as:naive} a consumer values agents as if they delivered a uniform draw of plans. In equilibrium they deliver a draw tilted by placement. For consumer $i$ let $\rho=(\rho_{ij})_{j\in\pl_i}$ be the realized inclusion probabilities under some search profile, $\bar\rho$ their mean, and $F_i(\rho)$ the realized expected benefit under independent inclusion at $\rho$.
-
-\begin{proposition}[Perceived versus realized benefit]\label{prop:gap}
-(i) The directional derivative of $F_i$ at $\bar\rho\mathbf 1$ toward $\rho$ is $\sum_j(\rho_j-\bar\rho)\ell_{ij}$, where $\ell_{ij}>\ell_{il}$ whenever $e_{ij}>e_{il}$; it is nonnegative if the tilt $(\rho_j-\bar\rho)_j$ is comonotone with $(e_{ij})_j$ and nonpositive if countermonotone. (ii) With $J_i=2$, $e_{i1}\geq e_{i2}$, and $d\equiv\rho_1-\bar\rho$, $F_i(\rho)-F_i(\bar\rho\mathbf1)=d(L_1-L_2)+d^2\zeta_i$ with $L_j\equiv\log(e_{i0}+e_{ij})$ and $\zeta_i\equiv\log\frac{(e_{i0}+e_{i1})(e_{i0}+e_{i2})}{e_{i0}(e_{i0}+e_{i1}+e_{i2})}>0$, so the realized benefit exceeds the uniform-draw benefit whenever $d>0$ and falls short of it if and only if $-(L_1-L_2)/\zeta_i<d<0$.
-\end{proposition}
-
-When no plan has current enrollees, all consumers rank plans the same way, and margins and public exposure are equal across plans, then Proposition \ref{prop:order} makes placement comonotone with value, and size-only consumers are better off than they expect. When margins or the public ranking tilt placement toward lower-value plans, the sign can reverse. The term in $d^2$ arises because a tilted draw is less likely to deliver both plans, and because the value of a set is concave in its contents, so that delivering both is worth less than the sum of delivering each.
-
-\begin{remark}[Insurers with several plans and sophisticated consumers]
-Appointment is at the carrier level, so placement is chosen by insurers that sell several plans and inclusion through agents is correlated within an insurer. With insurer-level placement the first-order condition adds own-portfolio cross terms, portfolio demand is a polynomial rather than affine in placement, and we do not claim the results above for that case. The appendix also states the model with consumers who observe placement and respond to it; existence survives under a stronger convexity condition and uniqueness under a condition that adds the participation feedback, which is a complementarity that can in principle support more than one equilibrium.
-\end{remark}
+Section 4 estimates the consumer side of the model in Medicare Advantage, where Plan Finder ranks plans for a typical beneficiary and insurance agents are paid by insurers. Propositions \ref{prop:accuracy} and \ref{prop:diff} give the predictions we take to the data. Beneficiaries whom Plan Finder's ranking serves poorly should search more, and search should be more intensive in markets where plans differ in fit than in markets where they differ in quality. Propositions \ref{prop:overlap} and \ref{prop:paid} bear on the counterfactuals in Section 6, which change what Plan Finder shows beneficiaries and how agents are paid.
 
 # Data and Empirical Model {#sec-empirical}
 
@@ -433,10 +378,6 @@ The consideration block is estimated less sharply, which is one reason the speci
 
 # Counterfactuals {#sec-counterfactuals}
 
-<!-- Structure only. Numbers come from 9-counterfactual.R under the redesigned
-     model. Each counterfactual reports the fixed-placement effect from the
-     estimated model and the sign of the equilibrium placement term from the
-     corresponding proposition. -->
 
 We evaluate three policies. For each, we report two quantities. The first is the effect computed with placement held at its observed level, which the estimated consumer model delivers. The second is the sign of the equilibrium term that placement responses would add, which Section 3 delivers.
 
@@ -475,81 +416,46 @@ Three things would make the strongest reading of these results credible. The fir
 
 # Proofs {#sec-proofs}
 
-Throughout, a \emph{consumer-plan pair} $(i,p)$ plays the role of a type, with weight $w_i\mu_{ip}$, search exposure $s_i(p)$, and use of the public listing $R(p)$. Write $g_j\equiv g_{ij}$, $e_j\equiv e_{ij}$, and $e_0\equiv e_{i0}$ when the consumer is fixed.
+\begin{proof}[Proof of Proposition \ref{prop:overlap}]
+Fix consumer $i$ and condition on the values $(\mu_j,\eta_{ij})_{j}$. Under threshold lists with no paid placement, product $j$ is on aggregator $r$'s list if and only if $\xi_{rj}>t_{rij}\equiv\tau_r-\alpha_r\mu_j-\beta_r\eta_{ij}$. Because errors are independent across products, the events that product $j$ enters $\cC_i(A)$ are independent across $j$ given values, with probabilities
+$$
+\rho_{ij}(A)=1-\Pr\bigl(\xi_{rj}\leq t_{rij}\text{ for all }r\in A\bigr).
+$$
+(i) If $A$ does not contain both $s$ and $s'$, the joint distribution of $(\xi_{rj})_{r\in A}$ does not involve $\phi_{ss'}$, so neither $\rho_{ij}(A)$ nor $V_i(A)$ changes.
 
-\begin{proof}[Proof of Lemma \ref{lem:linear}]
-From \eqref{eq:rho}, $\rho_{ij}(p,a_j)=(1-\chi_{ipj})+\chi_{ipj}q_B(a_0+a_j)$, affine in $a_j$ with slope $\chi_{ipj}q_B$. By \eqref{eq:pj} and because $\phi_{ij}$ does not depend on $a_j$, $P_{ij}$ is affine in $a_j$, and so is $D_j$, with slope $\Phi_j$ as in \eqref{eq:beta}. Since $\phi_{ij}\in(0,1)$ and $\chi_{ipj}\in(0,1]$, and $j\in\pl_i$ for some consumer, $\Phi_j\in(0,q_B]$. Profit is affine in $a_j$ plus $-C(a_j)$, hence strictly concave on $[0,A)$; its derivative $m_j\Phi_j-C'(a_j)$ is positive at $0$, strictly decreasing, and tends to $-\infty$ as $a_j\to A$, so it has the unique zero $h(m_j\Phi_j)\in(0,A)$. Each $\phi_{ij}(p,\cdot)$ is the expectation of a bounded function over independent Bernoulli draws, hence a polynomial in $(\rho_{ik})_{k\neq j}$, each affine in $a_k$, so $\Phi_j$ and $\BR_j$ are continuously differentiable.
+(ii) If $A$ contains both, $(\xi_{rj})_{r\in A}$ is a centered normal vector whose variances are unchanged and whose $(s,s')$ covariance $\phi_{ss'}\sigma_s\sigma_{s'}$ rises. By Slepian's inequality \citep{slepian1962}, the probability that such a vector lies below fixed thresholds in every coordinate does not fall when a covariance rises with variances held fixed, so $\rho_{ij}(A)$ does not rise for any $j$. Given values, $V_i(A)=\E\bigl[\log\bigl(e_{i0}+\sum_jU_je_{ij}\bigr)\bigr]$, where the $U_j$ are independent Bernoulli variables with means $\rho_{ij}(A)$. This expectation is increasing in each $\rho_{ij}(A)$ because adding a product with $e_{ij}>0$ raises the sum inside the logarithm. Integrating over values gives the result.
+
+(iii) By (i), $V_i(\{s\})$, $V_i(\{s'\})$, and $V_i(\emptyset)$ do not change, and by (ii), $V_i(\{s,s'\})$ falls. The difference $V_i(\{s,s'\})-V_i(\{s\})-V_i(\{s'\})+V_i(\emptyset)$ therefore falls.
 \end{proof}
 
-\begin{proof}[Proof of Proposition \ref{prop:eq}]
-Let $\bar a\equiv h(\max_jm_jq_B)<A$. By Lemma \ref{lem:linear}, $\BR$ is a continuous self-map of the compact convex set $[0,\bar a]^J$, so Brouwer's theorem gives an equilibrium, and every equilibrium is interior. For belief consistency, consider the map $(a,\kappa)\mapsto(\BR(a;\mu(\kappa)),\kappa(a))$ with $\kappa(a)$ given by \eqref{eq:consistent}, on $[0,\bar a]^J\times\prod_i[0,1)^2$ restricted to the compact box the second component ranges over. Perceived benefits are polynomials in $\kappa_i$, the profile shares are logit in them and so continuous, and $\BR$ is continuous in $\mu$ because $\Phi_j$ is linear in $\mu$; Brouwer's theorem gives a fixed point, which is a belief-consistent equilibrium.
+\begin{proof}[Proof of Proposition \ref{prop:accuracy}]
+(i) When $\sigma=0$, every aggregator in the group scores product $j$ as $\alpha\mu_j$, so each returns the $K$ products with the highest $\mu_j$ (ties occur with probability zero), and the union of any number of their lists is that same list. For a consumer with $\sigma_{\eta i}=0$, $v_{ij}=\mu_j$, and $\log(e_{i0}+\sum_{j\in C}e_{ij})$ is increasing in each $e_{ij}$, so among sets of $K$ products it is largest for the $K$ products with the highest $\mu_j$.
 
-For strategic substitutes, fix $i$ with $j,k\in\pl_i$ and $p$, and write $S\equiv S_{i,-jk}$ for the sum over plans in $\pl_i$ other than $j$ and $k$. By independence, $\phi_{ij}(p,\cdot)$ is affine in $\rho_{ik}$ with $\partial\phi_{ij}/\partial\rho_{ik}=\E[g_j(S+e_k)-g_j(S)]\leq0$, and since $g_j$ is convex, $g_j(S)-g_j(S+e_k)$ is decreasing in $S$, so $|\partial\phi_{ij}/\partial\rho_{ik}|\leq g_j(0)-g_j(e_k)=\Lambda_{ijk}$. With $\partial\rho_{ik}/\partial a_k=q_B\chi_{ipk}\in(0,q_B]$,
-\begin{equation*}
-\frac{\partial\Phi_j}{\partial a_k}=q_B^2\sum_{i:\,j,k\in\pl_i}w_i\sum_p\mu_{ip}\,\chi_{ipj}\chi_{ipk}\,\frac{\partial\phi_{ij}(p,a_{-j})}{\partial\rho_{ik}},
-\end{equation*}
-which is nonpositive and bounded in absolute value by $q_B^2\bar\Lambda_{jk}$, and $\partial\BR_j/\partial a_k=h'(m_j\Phi_j)m_j\,\partial\Phi_j/\partial a_k$ with $0<h'\leq1/\gamma_C$. Hence $\Jac$ has zero diagonal and $\|\Jac\|_\infty\leq r$. For $r<1$ the mean value inequality on the convex set $[0,A)^J$ makes $\BR$ a contraction on the complete space $[0,\bar a]^J$, which contains $\BR([0,A)^J)$, and Banach's theorem gives a unique fixed point and convergence of iteration.
+(ii) Given values, the errors of two aggregators $s$ and $s'$ across all products form a normal vector with a nonsingular covariance matrix when $\sigma>0$ and $\phi<1$, so their scores have positive density everywhere in $\mathbb R^{2J}$. Because $K<J$, the event that some product is among the $K$ highest scores for $s$ but not for $s'$ therefore has positive probability, and on that event the union of their lists contains more than $K$ products.
+
+(iii) Write $\eta_{ij}=\sigma_{\eta i}z_{ij}$, where the $z_{ij}$ are i.i.d.\ standard normal and independent of $(\mu,\xi)$. Because $\beta_s=0$, the lists depend only on $(\mu,\xi)$ and are independent of $z_i$. For any nonempty set $C$ of products,
+$$
+\sigma_{\eta i}^{-1}\log\Bigl(e_{i0}+\sum_{j\in C}e^{\mu_j+\sigma_{\eta i}z_{ij}}\Bigr)\to\max_{j\in C}z_{ij}
+$$
+as $\sigma_{\eta i}\to\infty$. The left side is bounded in absolute value by $\sigma_{\eta i}^{-1}\bigl(|\log e_{i0}|+\log(e_{i0}+J)\bigr)+\max_j|\mu_j|/\sigma_{\eta i}+\max_j|z_{ij}|$ for $\sigma_{\eta i}\geq1$, which is integrable, so by dominated convergence $\sigma_{\eta i}^{-1}V_i(A)\to\E[m(N_A)]$, where $N_A$ is the number of products in $\cC_i(A)\setminus D_i$ and $m(n)$ is the expected maximum of $n$ independent standard normals, which is strictly increasing in $n$. With $\sigma=0$, $N_A=K$ for every nonempty $A$ by (i), so the limit is $m(K)$. With $\sigma>0$ and two aggregators, $N_A\geq K$ always and $N_A>K$ with positive probability by (ii), so the limit exceeds $m(K)$. The inequality therefore holds for all $\sigma_{\eta i}$ above some $\bar\sigma_\eta$.
 \end{proof}
 
-\begin{proof}[Proof of Proposition \ref{prop:mono}]
-Shares and search costs in \eqref{eq:W} do not depend on $a$ under Assumption \ref{as:naive}. For $j\in\pl_i$, $V_i(p,a)$ is affine in $\rho_{ij}$ with
-\begin{equation*}
-\frac{\partial V_i(p,a)}{\partial\rho_{ij}}=\E\bigl[\log(e_0+S_{i,-j}+e_j)-\log(e_0+S_{i,-j})\bigr]\equiv\ell_{ij}(p,a_{-j})>0,
-\end{equation*}
-and $\partial\rho_{ij}/\partial a_j=q_B\chi_{ipj}>0$. Hence $\partial W/\partial a_j=\sum_{i:\,j\in\pl_i}w_i\sum_p\mu_{ip}q_B\chi_{ipj}\ell_{ij}\geq0$, strictly when $j\in\pl_i$ for some consumer. The comparison with $a\equiv0$ follows because $a^*\geq0$ componentwise.
+\begin{proof}[Proof of Proposition \ref{prop:diff}]
+(i) Write $\mu_j=\sigma_\mu x_j$ with the $x_j$ i.i.d.\ standard normal. Aggregator $s$ ranks products by $\alpha\sigma_\mu x_j+\xi_{sj}$. Because $J$ is finite, the gaps between ordered values of $\sigma_\mu x_j$ grow without bound as $\sigma_\mu\to\infty$ while the errors are fixed, so the probability that $s$ and $s'$ return the same $K$ products, the $K$ with the highest $x_j$, tends to one. On the complementary event, each product in $L_{s'i}\setminus L_{si}$ has $x_j$ within $O(\sigma/\sigma_\mu)$ of the $K$-th highest value, so its $e_{ij}$ relative to the $e_{ik}$ of the products in $L_{si}$ is bounded in distribution uniformly in $\sigma_\mu$, and the gain $\log(e_{i0}+\sum_{\cC_i(\{s,s'\})}e_{ij})-\log(e_{i0}+\sum_{\cC_i(\{s\})}e_{ij})$ is bounded by an integrable variable that does not depend on $\sigma_\mu$. Its expectation therefore tends to zero.
+
+(ii) By the argument in the proof of Proposition \ref{prop:accuracy}(iii), $\sigma_{\eta i}^{-1}\bigl[V_i(\{s,s'\})-V_i(\{s\})\bigr]\to\E[m(N_{ss'})]-m(K)$, where $N_{ss'}$ is the number of products on the union of the two lists. This limit is positive because $N_{ss'}\geq K$ always and $N_{ss'}>K$ with positive probability, so the difference itself tends to infinity.
+
+(iii) The logit over sets of aggregators gives $\Pr(\{s,s'\})/\Pr(\{s\})=\exp\bigl\{[V_i(\{s,s'\})-V_i(\{s\})-c_ik_{s'}]/\sigma_A\bigr\}$, which tends to $\exp(-c_ik_{s'}/\sigma_A)$ under (i) and to infinity under (ii).
 \end{proof}
 
-\begin{proof}[Proof of Proposition \ref{prop:order}]
-Fix $j\succeq k$ and let $\cA_{jk}\equiv\{a\in[0,\bar a]^J:a_j\geq a_k\}$, closed and convex. Take $a\in\cA_{jk}$. By the condition on current enrollees every consumer with $k\in\pl_i$ has $j\in\pl_i$, so $\Phi_k$ sums over consumers with $j,k\in\pl_i$ while $\Phi_j$ sums over those same consumers plus consumers with $j\in\pl_i$ and $k\notin\pl_i$, whose contribution is nonnegative. It suffices to compare, for a consumer $i$ with $j,k\in\pl_i$ and a search profile $p$, the terms $\chi_{ipj}\phi_{ij}$ and $\chi_{ipk}\phi_{ik}$. Write $\chi_l\equiv\chi_{ipl}$ and $\xi_l\equiv1-q_B(a_0+a_l)\in(0,1]$, so $\rho_{il}=1-\chi_l\xi_l$; $q_{Rj}\leq q_{Rk}$ gives $\chi_j\geq\chi_k$, and $a_j\geq a_k$ gives $\xi_j\leq\xi_k$. Write $S\equiv S_{i,-jk}$. Conditional on $S$, the integrands of $\phi_{ij}$ and $\phi_{ik}$ are
-\begin{equation*}
-\chi_k\xi_k\,g_j(S)+(1-\chi_k\xi_k)\,g_j(S+e_k)\qquad\text{and}\qquad\chi_j\xi_j\,g_k(S)+(1-\chi_j\xi_j)\,g_k(S+e_j).
-\end{equation*}
-Let $\Gamma\equiv g_k(S+e_j)$. Since $e_j\geq e_k$, $g_j(S)\geq g_k(S)$ and $g_j(S+e_k)\geq\Gamma$. Let $\Delta$ denote $\chi_j$ times the first integrand minus $\chi_k$ times the second. Then
-\begin{align*}
-\Delta&=\chi_j\chi_k\xi_k\,g_j(S)-\chi_j\chi_k\xi_j\,g_k(S)+\chi_j(1-\chi_k\xi_k)\,g_j(S+e_k)-\chi_k(1-\chi_j\xi_j)\,\Gamma\\
-&\geq\chi_j\chi_k\xi_k\bigl[g_j(S)-g_k(S)\bigr]+\chi_j\chi_k(\xi_k-\xi_j)\,g_k(S)+\chi_j(1-\chi_k\xi_k)\Gamma-\chi_k(1-\chi_j\xi_j)\Gamma\\
-&=\chi_j\chi_k\xi_k\bigl[g_j(S)-g_k(S)\bigr]+(\chi_j-\chi_k)\Gamma+\chi_j\chi_k(\xi_k-\xi_j)\bigl[g_k(S)-\Gamma\bigr]\;\geq\;0,
-\end{align*}
-where the first inequality rewrites $-\chi_j\chi_k\xi_jg_k(S)$ as $-\chi_j\chi_k\xi_kg_k(S)+\chi_j\chi_k(\xi_k-\xi_j)g_k(S)$ and uses $g_j(S+e_k)\geq\Gamma$, and the last uses $\xi_j\leq\xi_k$ and $g_k(S)\geq\Gamma$. Taking expectations and averaging over search profiles and consumers gives $\Phi_j\geq\Phi_k$, hence $m_j\Phi_j\geq m_k\Phi_k$ and $\BR_j(a_{-j})\geq\BR_k(a_{-k})$. So $\BR$ maps $\cA_{jk}$ into itself, and $\cA\equiv\bigcap_{j\succeq k}\cA_{jk}$ is a nonempty compact convex set that $\BR$ maps into itself; Brouwer's theorem gives an equilibrium in $\cA$, and if $r<1$ iteration from $\cA$ converges to the unique equilibrium, which therefore lies in $\cA$. For strictness, evaluate at the equilibrium. If $e_{ij}>e_{ik}$ for a consumer with $j,k\in\pl_i$, the first term is strictly positive for that consumer; if $q_{Rj}<q_{Rk}$ and some such consumer uses the public listing with positive probability, then $\chi_j>\chi_k$ and $\Gamma>0$ for that consumer-plan pair; in either case $\Phi_j>\Phi_k$. If instead $m_j>m_k$ with weak inequalities elsewhere, $\Phi_j\geq\Phi_k>0$. In every case $m_j\Phi_j>m_k\Phi_k$ and $a_j^*>a_k^*$. Corollary \ref{cor:steer} restates the placement rule and the strict monotonicity of $h$.
-\end{proof}
+\begin{proof}[Proof of Proposition \ref{prop:paid}]
+Fix the lists of the aggregators in $A$ other than $s$, and let $C$ be the consideration set without the payment and $C'$ the set with it. The realized value $f(C)\equiv\log(e_{i0}+\sum_{j\in C\setminus D_i}e_{ij})$ is increasing in the set of products considered.
 
-\begin{proof}[Proof of Lemma \ref{lem:ge}]
-(i) $(I-\Jac)^{-1}=\sum_{t\geq0}\Jac^t$ and $\|(I-\Jac)^{-1}-I\|_\infty\leq r/(1-r)$. (ii) Write $x=v+\Jac x$ and let $P\equiv\max_ix_i^+$, $N\equiv\max_ix_i^-$. Since $\Jac\leq0$ with absolute row sums at most $r$, $(\Jac x)_i\leq rN$ and $(\Jac x)_i\geq-rP$ for every $i$, so $P\leq\max v+rN$ and $N\leq\max\{0,rP-\min v\}$. If $N>0$ then $(1-r^2)N\leq r\max v-\min v$, impossible when $\min v\geq r\max v$; so $x\geq0$. The case $v\leq0$ follows by applying the argument to $-v$. (iii) Let $v=\mathbf e_j$. For $k\neq j$, $x_k=\sum_l\Jac_{kl}x_l\leq rN$, and for every $i$, $x_i\geq-r\max\{x_j^+,rN\}$, so $N\leq r\max\{x_j^+,rN\}$. If $x_j^+<rN$ then $N\leq r^2N$ forces $N=0$ and then $x_j^+<0$, impossible; so $N\leq rx_j^+$. Then $x_j=1+\sum_{k\neq j}\Jac_{jk}x_k\geq1-r^2N\geq1-r^3x_j^+$; if $x_j\leq0$ the right side is $1>0$, a contradiction, so $x_j>0$ and $(1+r^3)x_j\geq1$. A three-cycle with $\Jac_{12}=\Jac_{23}=\Jac_{31}=-r$ attains the bound.
-\end{proof}
+(i) Under a threshold list, the payment adds $j$ to $s$'s list and removes nothing, so $C\subseteq C'$ and $f(C')\geq f(C)$.
 
-\begin{proof}[Proof of Proposition \ref{prop:margin}]
-$\partial\BR/\partial m_j$ has the single nonzero entry $h'(m_j\Phi_j)\Phi_j>0$ in position $j$, and Lemma \ref{lem:ge}(iii) gives $\partial a_j^*/\partial m_j>0$. A uniform shift in $m$ has direct effects $v_j=h'(m_j\Phi_j)\Phi_j>0$ for every $j$, and Lemma \ref{lem:ge}(ii) gives the sign of every equilibrium effect under the dispersion condition.
-\end{proof}
+(ii) Under a fixed-length list, $s$'s list gains $j$ and loses $k$. If $k$ is on another list in $A$, then $C'=C\cup\{j\}\supseteq C$, and $f(C')\geq f(C)$. If neither $j$ nor $k$ is on another list, then $C'=(C\setminus\{k\})\cup\{j\}$, and $f(C')-f(C)=\log(e_{i0}+E+e_{ij}-e_{ik})-\log(e_{i0}+E)$, where $E$ is the sum of $e_{il}$ over the products in $C$, which is negative if and only if $e_{ik}>e_{ij}$.
 
-\begin{proof}[Proof of Proposition \ref{prop:crowd}]
-From \eqref{eq:beta}, $q_{Rj}$ enters $\Phi_j$ only through $\chi_{ipj}$ for search profiles with $R(p)=1$, so
-\begin{equation*}
-\frac{\partial\Phi_j}{\partial q_{Rj}}=-q_B\sum_{i:\,j\in\pl_i}w_i\sum_{p:\,R(p)=1}\mu_{ip}\bigl(1-s_i(p)\bigr)\phi_{ij}(p,a_{-j})<0
-\end{equation*}
-under the hypothesis, and $\partial\BR_j/\partial q_{Rj}<0$. For $k\neq j$, $q_{Rj}$ enters $\Phi_k$ through $\rho_{ij}$ in $\phi_{ik}$ for plans with $R(p)=1$ and consumers with $j,k\in\pl_i$, with $\partial\rho_{ij}/\partial q_{Rj}=(1-s_i(p))(1-q^B_j)\geq0$ and $\partial\phi_{ik}/\partial\rho_{ij}\leq0$, so $\partial\BR_k/\partial q_{Rj}\leq0$. Lemma \ref{lem:ge}(ii) with $v\leq0$ gives $\partial a_k^*/\partial q_{Rj}\leq0$ for every $k$ under the dispersion condition. Then $dW/dq_{Rj}=\partial W/\partial q_{Rj}+\sum_k(\partial W/\partial a_k)(\partial a_k^*/\partial q_{Rj})$, and each term of the sum is a nonnegative factor (Proposition \ref{prop:mono}) times a nonpositive one. For \eqref{eq:tilt}, with two plans, one consumer, $s=0$, and equal margins, $\Phi_1=q_B[\bar\mu_0\phi_1(0)+\bar\mu_R(1-q_{R1})\phi_1(R)]$ and likewise for plan 2; since $S_{-1}=I_2e_2\geq0$, $\phi_1\leq g_1(0)=e_1/(e_0+e_1)$, and since $S_{-2}=I_1e_1\leq e_1$, $\phi_2\geq g_2(e_1)=e_2/(e_0+e_1+e_2)$, so \eqref{eq:tilt} gives $\Phi_2>\Phi_1$ at any $a$ and $a_2^*>a_1^*$ by Corollary \ref{cor:steer}.
-\end{proof}
-
-\begin{proof}[Proof of Proposition \ref{prop:ds}]
-Moving mass for consumer $i$ from $p$ to $p'$ with $s_i(p')\geq s_i(p)$ and $R(p')\geq R(p)$ replaces, in \eqref{eq:beta}, the term $\chi_{ipj}\phi_{ij}(p,a_{-j})$ by $\chi_{ip'j}\phi_{ij}(p',a_{-j})$. Here $\chi_{ip'j}\leq\chi_{ipj}$, and $\phi_{ij}(p',a_{-j})\leq\phi_{ij}(p,a_{-j})$ because every rival's inclusion probability is weakly higher under $p'$ and $\partial\phi_{ij}/\partial\rho_{ik}\leq0$. So every $\Phi_j$ weakly falls at any fixed $a$, and every direct effect $v_j=h'm_j\,\partial\Phi_j$ is nonpositive. Along a path from $\mu$ to $\mu'$ composed of such moves, Lemma \ref{lem:ge}(ii) gives nonpositive equilibrium effects under the dispersion condition at every point, and integrating gives $a^{*\prime}\leq a^*$ componentwise. For the welfare inequality, write $W(a,\mu)$ for \eqref{eq:W}; by Proposition \ref{prop:mono} at $\mu'$, $W(a^{*\prime},\mu')\leq W(a^*,\mu')$, and subtracting $W(a^*,\mu)$ from both sides gives the claim. For a consumer whose search profile is unchanged, $V_i(p,a)$ is nondecreasing in every $a_j$ by the proof of Proposition \ref{prop:mono}, and $a^{*\prime}\leq a^*$.
-\end{proof}
-
-\begin{proof}[Proof of Proposition \ref{prop:gap}]
-(i) $F_i$ is multilinear in $\rho$ with $\partial F_i/\partial\rho_j=\ell_{ij}(\rho)\equiv\E[\log(e_0+S_{-j}+e_j)-\log(e_0+S_{-j})]$. At $\bar\rho\mathbf1$, for plans $j,l\in\pl_i$ with $e_j>e_l$, condition on $S\equiv S_{-jl}$ and a common Bernoulli($\bar\rho$) indicator $I$ for the other plan's inclusion. If $I=0$ the integrands are $\log(e_0+S+e_j)-\log(e_0+S)$ and the same with $e_l$, and the first is larger. If $I=1$ they are $\log(e_0+S+e_l+e_j)-\log(e_0+S+e_l)$ and $\log(e_0+S+e_j+e_l)-\log(e_0+S+e_j)$, with a common first term and $-\log(e_0+S+e_l)>-\log(e_0+S+e_j)$. So $\ell_{ij}>\ell_{il}$ at $\bar\rho\mathbf1$. If $(\rho_j-\bar\rho)_j$ is comonotone with $(e_j)_j$ it is comonotone with $(\ell_{ij})_j$, and Chebyshev's sum inequality gives $\sum_j(\rho_j-\bar\rho)\ell_{ij}\geq J_i^{-1}(\sum_j(\rho_j-\bar\rho))(\sum_j\ell_{ij})=0$; the countermonotone case reverses the inequality. (ii) With two plans, $F_i(\rho_1,\rho_2)=\rho_1\rho_2L_{12}+\rho_1(1-\rho_2)L_1+(1-\rho_1)\rho_2L_2+(1-\rho_1)(1-\rho_2)L_0$ with $L_{12}\equiv\log(e_0+e_1+e_2)$ and $L_0\equiv\log e_0$. Substituting $\rho_1=\bar\rho+d$ and $\rho_2=\bar\rho-d$ gives $\rho_1\rho_2=\bar\rho^2-d^2$, $\rho_1(1-\rho_2)=\bar\rho(1-\bar\rho)+d+d^2$, $(1-\rho_1)\rho_2=\bar\rho(1-\bar\rho)-d+d^2$, $(1-\rho_1)(1-\rho_2)=(1-\bar\rho)^2-d^2$, so $F_i(\rho)-F_i(\bar\rho\mathbf1)=d(L_1-L_2)+d^2(L_1+L_2-L_{12}-L_0)$, and the coefficient of $d^2$ is $\zeta_i>0$ because $(e_0+e_1)(e_0+e_2)-e_0(e_0+e_1+e_2)=e_1e_2>0$.
-\end{proof}
-
-\paragraph{Sophisticated consumers.}
-Suppose instead that consumers observe $a$ and choose search profiles by the logit in Assumption \ref{as:naive} with the realized benefit $V_i(p,a)$ in place of $\hat V_i(p)$; insurers internalize the response. Let $\lambda_{ij}\equiv\log(1+e_{ij}/e_{i0})$, which bounds the gain in expected benefit from adding plan $j$ to any set, $\bar\lambda_j\equiv\max_i\lambda_{ij}$, $\bar\lambda_{jk}\equiv\min\{\bar\lambda_j,\bar\lambda_k\}$, and
-\begin{equation*}
-M_j\equiv\frac{2q_B^2\bar\lambda_j^2}{\sigma_p^2}+\frac{2q_B^2\bar\lambda_j}{\sigma_p},\qquad
-N_{jk}\equiv q_B^2\bar\Lambda_{jk}+\frac{q_B^2}{\sigma_p}\bigl(\bar\lambda_j\bar\Lambda_{jk}+\bar\lambda_k+2\bar\lambda_{jk}\bigr)+\frac{2q_B^2\bar\lambda_j\bar\lambda_k}{\sigma_p^2}.
-\end{equation*}
-
-\begin{proposition}[Sophisticated consumers]\label{prop:soph}
-Under Assumptions \ref{as:inclusion} and \ref{as:cost}, if $\gamma_C>m_jM_j$ for every $j$, each insurer has a unique best response in $[0,A)$, continuous in rivals' placement, and an equilibrium exists. If in addition $r_S\equiv\max_j m_j\sum_{k\neq j}N_{jk}/(\gamma_C-m_jM_j)<1$, the equilibrium is unique.
-\end{proposition}
-
-\begin{proof}
-Fix a consumer and write $V^k_p\equiv\partial V_i(p,a)/\partial a_k$ and $\bar V^k\equiv\sum_{p'}\mu_{ip'}V^k_{p'}$. $V_i(p,\cdot)$ is multilinear in $(\rho_{il})_l$ with each $\rho_{il}$ affine in $a_l$, so $\partial^2V_i/\partial a_k^2=0$; $\partial V_i/\partial\rho_{ik}\in[0,\lambda_{ik}]$ and $|\partial\rho_{ik}/\partial a_k|\leq q_B$, so $V^k_p\in[0,q_B\lambda_{ik}]$; and for $j\neq k$, $\partial^2V_i/\partial\rho_{ij}\partial\rho_{ik}$ is the difference of two increments of $\log$, each in $[0,\lambda_{ik}]$ and each in $[0,\lambda_{ij}]$, so $|\partial^2V_i/\partial a_j\partial a_k|\leq q_B^2\min\{\lambda_{ij},\lambda_{ik}\}$. Logit derivatives give $\partial\mu_{ip}/\partial a_k=(\mu_{ip}/\sigma_p)(V^k_p-\bar V^k)$, so $|\partial\mu_{ip}/\partial a_k|\leq q_B\lambda_{ik}\mu_{ip}/\sigma_p$, and differentiating again, $|\partial^2\mu_{ip}/\partial a_k^2|\leq2q_B^2\lambda_{ik}^2\mu_{ip}/\sigma_p^2$ and $|\partial^2\mu_{ip}/\partial a_j\partial a_k|\leq\mu_{ip}(2q_B^2\lambda_{ij}\lambda_{ik}/\sigma_p^2+2q_B^2\min\{\lambda_{ij},\lambda_{ik}\}/\sigma_p)$. With $P_{ij}\in[0,1]$, $\partial P_{ij}/\partial a_j\in[0,q_B]$, $\partial^2P_{ij}/\partial a_j^2=0$, $|\partial P_{ij}/\partial a_k|\leq q_B\bar\Lambda_{jk}$, and $|\partial^2P_{ij}/\partial a_j\partial a_k|\leq q_B^2\bar\Lambda_{jk}$, summing the product rule over search profiles and averaging over consumers gives $|\partial^2D_j/\partial a_j^2|\leq M_j$ and $|\partial^2D_j/\partial a_j\partial a_k|\leq N_{jk}$. With $\gamma_C>m_jM_j$, the marginal profit $f_j(a_j;a_{-j})$ is strictly decreasing with slope at most $-(\gamma_C-m_jM_j)\equiv-\vartheta_j$ and tends to $-\infty$ as $a_j\to A$, so $\pi_j$ has a unique maximizer in $[0,A)$, the root of $f_j$ when $f_j(0)>0$ and $0$ otherwise, continuous in $a_{-j}$ by the maximum theorem; since $\partial D_j/\partial a_j\leq q_B(1+\bar\lambda_j/\sigma_p)$ the best responses lie in a compact box and Brouwer's theorem gives existence. For uniqueness, take rival profiles $a_{-j},a'_{-j}$ with best responses $x,x'$ and let $\delta\equiv\sup_{a_j}|f_j(a_j;a_{-j})-f_j(a_j;a'_{-j})|\leq m_j\sum_{k\neq j}N_{jk}|a_k-a'_k|$. If both are interior, $|f_j(x';a_{-j})|\leq\delta$ gives $|x-x'|\leq\delta/\vartheta_j$; if $x=0<x'$, then $f_j(0;a_{-j})\leq0$ gives $f_j(0;a'_{-j})\leq\delta$ and $0=f_j(x';a'_{-j})\leq\delta-\vartheta_jx'$, so $x'\leq\delta/\vartheta_j$; the other cases are symmetric or trivial. So $\BR$ is a contraction with constant $r_S$ and Banach's theorem gives uniqueness.
+(iii) If $j$ is on another list in $A$, then $j\in C$ with or without the payment, so the payment does not add $j$ to her consideration set.
 \end{proof}
 
 # Computation {#sec-computation}

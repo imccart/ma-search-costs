@@ -1,13 +1,10 @@
-# quadrature.R — Fixed integration rules.
-#
-# choice_grid: trapezoid rule on x for integrals of the form
-#   int exp(x - exp(x)) g(exp(x)) dx  (weights w; choice probabilities)
-#   int exp(-exp(x))    g(exp(x)) dx  (weights wv; expected inclusive value)
-# The x-integrands are bounded, smooth, and decay double-exponentially, so the
-# discretization error falls rapidly as h decreases. Finite-tail error still
-# depends on the utility ratios and should be checked against a wider grid.
-#
-# gauss_hermite: nodes and weights for E[f(nu)], nu ~ N(0, 1), by Golub-Welsch.
+# ------------------------------------------------------------------
+# Title:        Quadrature
+# Description:  Integration grids for choice probabilities and the random effect
+# Author:       Ian McCarthy
+# Date Created: 10/30/26
+# Date Updated: 11/2/26
+# ------------------------------------------------------------------
 
 # h = 0.3 keeps the weight-mass error below the toy suite's 1e-10 tolerance
 # (about 3e-14); h = 0.4 leaves about 4e-10 of discretization error.

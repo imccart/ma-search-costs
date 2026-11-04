@@ -1,18 +1,10 @@
-# model-data.R — Theta-independent estimation objects.
-#
-# make_model_data() takes two tables.
-#   pair: one row per (beneficiary-year, option), sorted by iy, with columns
-#     iy, prem, oop, star, has_pd, category, is_tm, is_inc, is_default,
-#     is_chosen, pf, b_score. Default rows are traditional Medicare and, for an
-#     incumbent, the prior-year MA plan; all other rows are placed plans.
-#   iy: one row per beneficiary-year, iy = 1..N, with columns bene_id, year, w
-#     (full-sample weight), cluster_id (stratum x PSU), info, web, phone, book,
-#     and the search-cost covariates in model_xc_cols.
-#
-# Each beneficiary-year's placed plans get one random order, and S common column
-# permutations are applied within each group of equal J, so every person has S
-# position-balanced random orderings. When J! <= S the group uses all J! orderings, which makes
-# the expected inclusive value exact.
+# ------------------------------------------------------------------
+# Title:        Model data
+# Description:  Estimation objects that do not depend on the parameters
+# Author:       Ian McCarthy
+# Date Created: 10/30/26
+# Date Updated: 11/2/26
+# ------------------------------------------------------------------
 
 model_xc_cols <- c("log_inc_dm", "educ_yrs_dm", "age_dm", "is_dual", "adi_dm",
                    "book_understood_dm", "tenure_dm", "easy_compare_dm", "enough_info_dm")
@@ -43,29 +35,29 @@ make_model_data <- function(pair, iy, n_shuffles = 40000L, n_nu = 20L, seed = 20
   pair <- as.data.table(pair)
   iy <- as.data.table(iy)
   N <- nrow(iy)
-  stopifnot(identical(as.integer(iy$iy), seq_len(N)), !is.unsorted(pair$iy),
-            all(seq_len(N) %in% pair$iy))
+  stopifnot(iy[, identical(as.integer(iy), seq_len(N))],
+            pair[, !is.unsorted(iy) && all(seq_len(N) %in% iy)])
   chk <- pair[, .(n_ch = sum(is_chosen), n_tm = sum(is_tm), n_def = sum(is_default)), by = "iy"]
-  stopifnot(nrow(chk) == N, all(chk$n_ch == 1), all(chk$n_tm == 1),
-            all(pair$is_default[pair$is_tm]))
+  stopifnot(nrow(chk) == N, chk[, all(n_ch == 1) && all(n_tm == 1)],
+            pair[is_tm == TRUE, all(is_default)])
 
   old_seed <- if (exists(".Random.seed", envir = globalenv())) get(".Random.seed", envir = globalenv())
   on.exit(if (!is.null(old_seed)) assign(".Random.seed", old_seed, envir = globalenv()))
   set.seed(seed)
 
   n_row <- nrow(pair)
-  iyv <- pair$iy
-  placed <- which(!pair$is_default)
+  iyv <- pair[, iy]
+  placed <- pair[, which(!is_default)]
   ipl <- iyv[placed]
   J <- tabulate(ipl, nbins = N)
   pg <- sort(unique(ipl))
   pf_bar <- b_bar <- numeric(N)
   if (length(placed)) {
-    pf_bar[pg] <- rowsum(pair$pf[placed], ipl)[, 1] / J[pg]
-    b_bar[pg]  <- rowsum(pair$b_score[placed], ipl)[, 1] / J[pg]
+    pf_bar[pg] <- rowsum(pair[placed, pf], ipl)[, 1] / J[pg]
+    b_bar[pg]  <- rowsum(pair[placed, b_score], ipl)[, 1] / J[pg]
   }
-  chosen_row <- which(pair$is_chosen)
-  chosen_placed <- !pair$is_default[chosen_row]
+  chosen_row <- pair[, which(is_chosen)]
+  chosen_placed <- !pair[chosen_row, is_default]
   pl_pos <- integer(n_row)
   pl_pos[placed] <- seq_along(placed)
 
@@ -80,27 +72,26 @@ make_model_data <- function(pair, iy, n_shuffles = 40000L, n_nu = 20L, seed = 20
     list(J = Jv, rows = rows, G = G, perm = perm, U = 1 * upper.tri(diag(Jv), diag = TRUE))
   })
 
-  b_ids <- unique(iy$bene_id)
+  b_ids <- iy[, unique(bene_id)]
   first <- iy[, .(r = .I[which.min(year)]), by = bene_id]
-  first <- first$r[match(b_ids, first$bene_id)]
-  w_b <- iy$w[first]
+  first <- first[match(b_ids, bene_id), r]
+  w_b <- iy[first, w]
 
   Q <- length(grid$tau)
   list(
     n_iy = N, n_b = length(b_ids),
     pair = list(
       iy = iyv,
-      X = utility_design(pair$prem, pair$oop, pair$star, pair$has_pd, pair$category,
-                         pair$is_tm, pair$is_inc),
-      is_default = pair$is_default, is_chosen = pair$is_chosen, is_tm = pair$is_tm,
-      pf = ifelse(pair$is_default, 0, pair$pf),
-      b_score = ifelse(pair$is_default, 0, pair$b_score)
+      X = pair[, utility_design(prem, oop, star, has_pd, category, is_tm, is_inc)],
+      is_default = pair[, is_default], is_chosen = pair[, is_chosen], is_tm = pair[, is_tm],
+      pf = pair[, ifelse(is_default, 0, pf)],
+      b_score = pair[, ifelse(is_default, 0, b_score)]
     ),
-    placed = placed, pl_groups = pg, tm_row = which(pair$is_tm),
+    placed = placed, pl_groups = pg, tm_row = pair[, which(is_tm)],
     chosen_pl_pos = pl_pos[chosen_row[chosen_placed]],
     iy = list(
       J = J,
-      p_obs = profile_index(iy$info, iy$web, iy$phone, iy$book),
+      p_obs = iy[, profile_index(info, web, phone, book)],
       chosen_row = chosen_row, chosen_placed = chosen_placed,
       pf_bar = pf_bar, b_bar = b_bar,
       Xc = cbind(1, as.matrix(iy[, ..model_xc_cols]))
@@ -110,8 +101,8 @@ make_model_data <- function(pair, iy, n_shuffles = 40000L, n_nu = 20L, seed = 20
     qchunks = split(seq_len(Q), ceiling(seq_len(Q) / 17)),
     nu = gauss_hermite(n_nu),
     prof = search_profiles(),
-    b_ids = b_ids, b_of_iy = match(iy$bene_id, b_ids),
-    w_b = w_b, cluster_b = iy$cluster_id[first], W_SUM = sum(w_b),
+    b_ids = b_ids, b_of_iy = match(iy[, bene_id], b_ids),
+    w_b = w_b, cluster_b = iy[first, cluster_id], W_SUM = sum(w_b),
     src = list(pair = pair, iy = iy),
     settings = list(n_shuffles = n_shuffles, n_nu = n_nu, seed = seed,
                     benefit_method = benefit_method)
@@ -120,10 +111,10 @@ make_model_data <- function(pair, iy, n_shuffles = 40000L, n_nu = 20L, seed = 20
 
 # Rebuild the objects for a subset of beneficiaries (used for gradient checks).
 subset_model_data <- function(md, bene_ids) {
-  keep_iy <- md$src$iy$iy[md$src$iy$bene_id %in% bene_ids]
+  keep_iy <- md$src$iy[bene_id %in% bene_ids, iy]
   iy_sub <- md$src$iy[iy %in% keep_iy]
   pair_sub <- md$src$pair[iy %in% keep_iy]
-  new_id <- match(pair_sub$iy, iy_sub$iy)
+  new_id <- match(pair_sub[, iy], iy_sub[, iy])
   pair_sub[, iy := new_id]
   iy_sub[, iy := seq_len(.N)]
   make_model_data(pair_sub, iy_sub, md$settings$n_shuffles, md$settings$n_nu,

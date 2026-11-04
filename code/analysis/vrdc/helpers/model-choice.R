@@ -1,12 +1,10 @@
-# model-choice.R — Choice probabilities and expected inclusive value for one
-# beneficiary-year, by the one-dimensional integral representations
-#
-#   E[e_j / (e0 + e_j + S_-j)] = (e_j / a) int exp(x - exp(x)) prod_k f_k(exp(x) / a) dx,
-#   E[log(e0 + S)] = log e0 + int exp(-exp(x)) (1 - prod_k f_k(exp(x) / e0)) dx,
-#
-# with f_k(t) = 1 - rho_k (1 - exp(-t e_k)) and a = e0 + e_j. Used by the
-# counterfactuals and the toy checks; the likelihood has its own vectorized
-# version of the same integrals.
+# ------------------------------------------------------------------
+# Title:        Model choice
+# Description:  Choice probabilities and expected values for one bene-year
+# Author:       Ian McCarthy
+# Date Created: 10/30/26
+# Date Updated: 11/2/26
+# ------------------------------------------------------------------
 
 choice_probs_one <- function(e_def, e_pl, rho, grid) {
   e0 <- sum(e_def)

@@ -1,7 +1,10 @@
-# model-utility.R — Utility regressors, one row per (beneficiary-year, option).
-# Columns are in utility_names order, so v = X %*% theta[utility_names].
-# is_inc marks the beneficiary's prior-year option, which is traditional
-# Medicare for a beneficiary who was in traditional Medicare the year before.
+# ------------------------------------------------------------------
+# Title:        Model utility
+# Description:  Utility regressors for each option
+# Author:       Ian McCarthy
+# Date Created: 10/30/26
+# Date Updated: 11/2/26
+# ------------------------------------------------------------------
 
 utility_design <- function(prem, oop, star, has_pd, category, is_tm, is_inc) {
   ma <- as.numeric(!is_tm)

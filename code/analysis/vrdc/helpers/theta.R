@@ -1,5 +1,10 @@
-# theta.R — Parameter layout: 32 structural parameters and the unconstrained
-# coordinates the optimizer works in. Normalizations kappa_info = omega_info = 1.
+# ------------------------------------------------------------------
+# Title:        Theta
+# Description:  Parameter names and the free-coordinate transforms
+# Author:       Ian McCarthy
+# Date Created: 10/30/26
+# Date Updated: 11/2/26
+# ------------------------------------------------------------------
 
 theta_names <- c(
   "alpha_prem", "alpha_oop", "beta", "xi_TM", "psi", "delta_PD", "cat_PPO", "cat_PFFS",

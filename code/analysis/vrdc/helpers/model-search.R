@@ -1,9 +1,10 @@
-# model-search.R — The 24 search profiles and the exposure functions.
-#
-# Profile columns of act: info, web, phone, book1, book2, where
-# book1 = 1{handbook read in part} and book2 = 1{read all of it}. Intensity
-# n(p) = act %*% (1, omega); profile cost k(p) = act %*% (1, kappa); search
-# exposure s(p) = logistic(b0 + b1 n(p)); R(p) = 1{visited Medicare.gov}.
+# ------------------------------------------------------------------
+# Title:        Model search
+# Description:  Search profiles and inclusion probabilities
+# Author:       Ian McCarthy
+# Date Created: 10/30/26
+# Date Updated: 11/2/26
+# ------------------------------------------------------------------
 
 search_profiles <- function() {
   g <- expand.grid(info = 0:1, web = 0:1, phone = 0:1, book = 0:2)

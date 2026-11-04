@@ -1,18 +1,10 @@
-# model-loglik.R — Log-likelihood and analytic score of the redesigned model.
-#
-# For beneficiary b with waves t,
-#   L_b = E_nu[ prod_t mu_t(p_t | nu) ] * prod_t P_t(j_t | p_t),
-# where mu is the logit over the 24 profiles with value
-#   (Vhat_p - c(nu) k_p) / sigma_p,
-# and P is the probability of the chosen option given inclusion probabilities at
-# the observed profile. The nu integral uses Gauss-Hermite nodes; P and Vhat use
-# the integral (or optional reference shuffle) constructions in model-choice.R and
-# model-data.R. Utilities are carried relative to the default-set inclusive
-# value, which cancels from the profile logit.
-#
-# Returns the objective -sum_b w_b ll_b / W_SUM, its gradient in free
-# coordinates, per-beneficiary log-likelihoods ll_b, and per-beneficiary
-# unweighted scores (n_b x n_theta, free coordinates).
+# ------------------------------------------------------------------
+# Title:        Model log-likelihood
+# Description:  Log-likelihood and analytic score
+# Author:       Ian McCarthy
+# Date Created: 10/30/26
+# Date Updated: 11/2/26
+# ------------------------------------------------------------------
 
 loglik <- function(phi, md, components = FALSE) {
   if (!is.null(names(phi))) phi <- phi[free_names]
@@ -115,6 +107,8 @@ loglik <- function(phi, md, components = FALSE) {
   io <- cbind(seq_len(N), pobs)
   ell <- kbar <- zbar <- zob <- cm <- matrix(0, N, M)
   abar <- array(0, c(N, ncol(act), M))
+  mup <- matrix(0, N, nrow(act))
+  wnu <- md$nu$weights / sum(md$nu$weights)
   for (m in seq_len(M)) {
     c_m <- exp(xg + sa * nu[m])
     z <- (Vh - outer(c_m, k_p)) / sp
@@ -122,6 +116,7 @@ loglik <- function(phi, md, components = FALSE) {
     ez <- exp(z - mx)
     se <- rowSums(ez)
     mu <- ez / se
+    mup <- mup + wnu[m] * mu
     zob[, m] <- z[io]
     ell[, m] <- z[io] - mx - log(se)
     kbar[, m] <- drop(mu %*% k_p)
@@ -252,7 +247,8 @@ loglik <- function(phi, md, components = FALSE) {
               ll_b = ll_b, scores = scores)
   if (components) {
     out$parts <- list(logP = logP, Vhat = Vh + L0, rhohat = rh, ell = ell, rho = rho,
-                      et = et, L0 = L0, s_p = s_p, k_p = k_p, n_p = n_p)
+                      et = et, L0 = L0, s_p = s_p, k_p = k_p, n_p = n_p,
+                      mu_prior = mup, post_nu = exp(Lb - A_b), c_nu = cm)
   }
   out
 }
