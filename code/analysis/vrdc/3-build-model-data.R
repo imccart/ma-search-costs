@@ -30,7 +30,7 @@ stopifnot(iy[, all(w > 0) && !anyNA(cluster_id) && all(book %in% 0:2) &&
 # Option table
 pair <- est[, .(BASEID, year, iy, prior_plan_id, has_prior_year)][
   bcp[, .(BASEID, year, county_fips, plan_id, plan_kind, premium, oop_cost, mean_cost, var_cost, Star_Rating,
-          has_partd, plan_category, pf_rank_score, parent_org_loo_national,
+          has_partd, plan_category, parent_org, pf_rank_score, parent_org_loo_national,
           broker_density_per_k, is_chosen)],
   on = c("BASEID", "year"), nomatch = NULL]
 
@@ -47,13 +47,14 @@ pair[, `:=`(
   star       = Star_Rating,
   has_pd     = has_partd,
   category   = plan_category,
-  is_inc     = has_prior_year == 1L & plan_id == prior_plan_id,
+  parent     = parent_org,
+  is_inc    = has_prior_year == 1L & plan_id == prior_plan_id,
   pf         = fifelse(is_tm, 0, fcoalesce(pf_rank_score, 0)),
   is_chosen  = is_chosen == 1L
 )]
 pair[, is_default := is_tm | is_inc]
 setorder(pair, iy, plan_id)
-pair <- pair[, .(iy, prem, oop, star, has_pd, category, is_tm, is_inc, is_default,
+pair <- pair[, .(iy, prem, oop, star, has_pd, category, parent, is_tm, is_inc, is_default,
                  is_chosen, pf, b_score, county_fips, plan_id, mean_cost, var_cost)]
 stopifnot(pair[, !anyNA(prem) && !anyNA(oop)])
 

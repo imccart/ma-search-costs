@@ -82,7 +82,7 @@ make_model_data <- function(pair, iy, n_shuffles = 40000L, n_nu = 20L, seed = 20
     n_iy = N, n_b = length(b_ids),
     pair = list(
       iy = iyv,
-      X = pair[, utility_design(prem, oop, star, has_pd, category, is_tm, is_inc)],
+      X = pair[, utility_design(prem, oop, star, has_pd, category, parent, is_tm, is_inc)],
       is_default = pair[, is_default], is_chosen = pair[, is_chosen], is_tm = pair[, is_tm],
       pf = pair[, ifelse(is_default, 0, pf)],
       b_score = pair[, ifelse(is_default, 0, b_score)]

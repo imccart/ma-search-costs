@@ -6,11 +6,13 @@
 # Date Updated: 11/2/26
 # ------------------------------------------------------------------
 
-utility_design <- function(prem, oop, star, has_pd, category, is_tm, is_inc) {
+utility_design <- function(prem, oop, star, has_pd, category, parent, is_tm, is_inc) {
   ma <- as.numeric(!is_tm)
   star0 <- ifelse(is.na(star), 0, star - 3.5)
   pd <- ifelse(is.na(has_pd), 0, as.numeric(has_pd))
   cat <- as.character(category)
+  ins <- sapply(insurer_dummies, function(org) ma * (!is.na(parent) & parent == org))
+  ins <- matrix(ins, ncol = length(insurer_dummies), dimnames = list(NULL, names(insurer_dummies)))
   cbind(
     alpha_prem = -prem / 1000,
     alpha_oop  = -oop / 1000,
@@ -19,6 +21,7 @@ utility_design <- function(prem, oop, star, has_pd, category, is_tm, is_inc) {
     psi        = as.numeric(is_inc),
     delta_PD   = ma * pd,
     cat_PPO    = ma * (!is.na(cat) & cat == "PPO"),
-    cat_PFFS   = ma * (!is.na(cat) & cat == "PFFS")
+    cat_PFFS   = ma * (!is.na(cat) & cat == "PFFS"),
+    ins
   )
 }

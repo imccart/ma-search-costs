@@ -1,6 +1,6 @@
 # VRDC analysis (`code/analysis/vrdc/` locally, `analysis/` on the seat)
 
-Individual-level structural estimation on the VRDC seat. Runs in the Jupyter analytic container (separate from SAS Enterprise Guide) under an RStudio project rooted at `ma-search/`. Reads the bene panel and utilization panels directly from the project's SAS library, prices each beneficiary's expected utilization through every plan's cost sharing, and estimates the 32-parameter search, consideration, and choice model of the paper's Section 4 by maximum likelihood. The model itself lives in `helpers/`, which the local simulation study (`code/simulation/`) also uses.
+Individual-level structural estimation on the VRDC seat. Runs in the Jupyter analytic container (separate from SAS Enterprise Guide) under an RStudio project rooted at `ma-search/`. Reads the bene panel and utilization panels directly from the project's SAS library, prices each beneficiary's expected utilization through every plan's cost sharing, and estimates the 39-parameter search, consideration, and choice model of the paper's Section 4 by maximum likelihood. The model itself lives in `helpers/`, which the local simulation study (`code/simulation/`) also uses.
 
 ## Run order
 

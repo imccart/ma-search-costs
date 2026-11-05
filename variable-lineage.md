@@ -210,6 +210,13 @@ All enter the search cost `c = exp(Xc gamma + sigma_alpha nu)` in `loglik` throu
 - Level: plan-county-year; (0, 1].
 - Files: `1-build-enrollment.R`, `11-pull-penetration.R`, `12-pull-cbp-broker.R`, `13-assemble-structural-panel.R`, `14-build-prominence-vars.R`, `1-build-bene-choice-panel.R`, `3-build-model-data.R`, `model-data.R`, `model-loglik.R`, `7-counterfactual.R`.
 
+### Insurer effects (`ins_*`)
+- Paper: `ins_j` in the utility equation.
+- Raw: `ma_data_<yr>.txt` field `parent_org`.
+- Chain: `13-assemble-structural-panel.R` carries `parent_org` into `structural_panel.csv` ("FFS" on traditional Medicare rows); `1-build-bene-choice-panel.R` joins it onto each bene-plan row; `3-build-model-data.R` carries it as `parent`; `utility_design` sets one indicator per entry of `insurer_dummies` in `theta.R` (UnitedHealth, Humana, Aetna, Kaiser, Anthem, Cigna, WellCare), matched on the exact `parent_org` string, zero for traditional Medicare and all other insurers.
+- Level: plan-county-year; binary.
+- Files: `13-assemble-structural-panel.R`, `1-build-bene-choice-panel.R`, `3-build-model-data.R`, `theta.R`, `model-utility.R`, `model-data.R`.
+
 ## 7. Counterfactual quantities
 
 ### `mean_cost`, `var_cost` (`Var_C_ij`)

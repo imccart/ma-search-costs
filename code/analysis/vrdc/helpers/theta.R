@@ -6,26 +6,35 @@
 # Date Updated: 11/2/26
 # ------------------------------------------------------------------
 
+# Insurers with their own utility intercept; all other MA insurers are the base
+insurer_dummies <- c(
+  ins_unh  = "UnitedHealth Group, Inc.",
+  ins_hum  = "Humana Inc.",
+  ins_aet  = "Aetna Inc.",
+  ins_kais = "Kaiser Foundation Health Plan, Inc.",
+  ins_anth = "Anthem Inc.",
+  ins_ci   = "CIGNA",
+  ins_wcg  = "WellCare Health Plans, Inc."
+)
+
+utility_names <- c("alpha_prem", "alpha_oop", "beta", "xi_TM", "psi", "delta_PD",
+                   "cat_PPO", "cat_PFFS", names(insurer_dummies))
+gamma_names   <- c("gamma_0", "gamma_inc", "gamma_educ", "gamma_age", "gamma_dual", "gamma_adi",
+                   "gamma_hb", "gamma_exp", "gamma_easycmp", "gamma_infcmp")
+kappa_names   <- c("kappa_web", "kappa_phone", "kappa_book1", "kappa_book2")
+omega_names   <- c("omega_web", "omega_phone", "omega_book1", "omega_book2")
+
 theta_names <- c(
-  "alpha_prem", "alpha_oop", "beta", "xi_TM", "psi", "delta_PD", "cat_PPO", "cat_PFFS",
-  "gamma_0", "gamma_inc", "gamma_educ", "gamma_age", "gamma_dual", "gamma_adi",
-  "gamma_hb", "gamma_exp", "gamma_easycmp", "gamma_infcmp",
-  "sigma_alpha",
-  "kappa_web", "kappa_phone", "kappa_book1", "kappa_book2",
-  "omega_web", "omega_phone", "omega_book1", "omega_book2",
+  utility_names, gamma_names,
+  "sigma_alpha", kappa_names, omega_names,
   "b0", "b1", "lambda_PF", "lambda_B", "sigma_p"
 )
 n_theta <- length(theta_names)
 
-utility_names <- theta_names[1:8]
-gamma_names   <- theta_names[9:18]
-kappa_names   <- c("kappa_web", "kappa_phone", "kappa_book1", "kappa_book2")
-omega_names   <- c("omega_web", "omega_phone", "omega_book1", "omega_book2")
-
 # The weight on reading all of the handbook is the weight on reading part of it
 # plus a positive increment.
 free_names <- c(
-  theta_names[1:18],
+  utility_names, gamma_names,
   "log_sigma_alpha",
   paste0("log_", kappa_names),
   "log_omega_web", "log_omega_phone", "log_omega_book1", "log_omega_book2_inc",

@@ -24,12 +24,12 @@ hi["b0"] <- 4
 if (!file.exists(progress_path)) {
   # Starting values for utility: conditional logit with every option considered
   cl_pair <- md$src$pair
-  cl_X <- cl_pair[, utility_design(prem, oop, star, has_pd, category, is_tm, is_inc)]
+  cl_X <- cl_pair[, utility_design(prem, oop, star, has_pd, category, parent, is_tm, is_inc)]
   cl_g <- cl_pair[, iy]
   cl_w <- md$src$iy[, w]
   cl_ch <- cl_pair[, which(is_chosen)]
   cl_fit <- optim(
-    setNames(c(.5, .5, rep(0, 6)), utility_names),
+    setNames(c(.5, .5, rep(0, length(utility_names) - 2)), utility_names),
     function(u) {
       v <- drop(cl_X %*% u)
       -sum(cl_w * (v[cl_ch] - log(rowsum(exp(v), cl_g)[, 1]))) / sum(cl_w)
@@ -39,7 +39,7 @@ if (!file.exists(progress_path)) {
       p <- ev / rowsum(ev, cl_g)[cl_g, 1]
       -colSums(cl_w * (cl_X[cl_ch, , drop = FALSE] - rowsum(p * cl_X, cl_g))) / sum(cl_w)
     },
-    method = "L-BFGS-B", lower = c(.01, .01, rep(-Inf, 6)),
+    method = "L-BFGS-B", lower = c(.01, .01, rep(-Inf, length(utility_names) - 2)),
     control = list(maxit = 500L, factr = 1e5))
   fwrite(data.table(parameter = utility_names, estimate = cl_fit$par,
                     convergence = cl_fit$convergence),
