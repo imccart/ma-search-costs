@@ -109,7 +109,10 @@ ma_panel <- ma %>%
     avg_enrollment,
     incumbent,
     insurer_share,
-    dominated
+    dominated,
+    dental_comp,
+    eyewear,
+    hearing_aids
   )
 
 message("MA panel rows: ", nrow(ma_panel))
@@ -139,7 +142,10 @@ ffs_panel <- county_years %>%
     avg_enrollment = NA_real_,
     incumbent      = TRUE,
     insurer_share  = NA_real_,
-    dominated      = NA
+    dominated      = NA,
+    dental_comp    = 0L,
+    eyewear        = 0L,
+    hearing_aids   = 0L
   )
 
 message("FFS panel rows: ", nrow(ffs_panel),

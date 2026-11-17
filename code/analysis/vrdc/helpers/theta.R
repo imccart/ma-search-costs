@@ -18,7 +18,8 @@ insurer_dummies <- c(
 )
 
 utility_names <- c("alpha_prem", "alpha_oop", "beta", "xi_TM", "psi", "delta_PD",
-                   "cat_PPO", "cat_PFFS", names(insurer_dummies))
+                   "cat_PPO", "cat_PFFS", "dental", "eyewear", "hearing",
+                   names(insurer_dummies))
 gamma_names   <- c("gamma_0", "gamma_inc", "gamma_educ", "gamma_age", "gamma_dual", "gamma_adi",
                    "gamma_hb", "gamma_exp", "gamma_easycmp", "gamma_infcmp")
 kappa_names   <- c("kappa_web", "kappa_phone", "kappa_book1", "kappa_book2")

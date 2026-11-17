@@ -41,7 +41,7 @@ stopifnot(pr[is_tm == FALSE, !anyNA(mean_cost) && !anyNA(var_cost)])
 # Dominated plans and personal Plan Finder scores
 dominated <- logical(nrow(pr))
 pf_personal <- numeric(nrow(pr))
-grp <- pr[, paste(category, has_pd)]
+grp <- pr[, paste(category, has_pd, dental, eyewear, hearing)]
 for (i in seq_len(N)) {
   r <- rows_by_iy[[i]]
   m <- r[!is_tm_row[r]]
@@ -164,14 +164,17 @@ ref <- scenario_row("baseline", po_base, mix_base)
 if (!"baseline" %in% done) write_row(ref)
 
 # Steering ratios
-plans <- pr[, .(county_fips, year = iy_year[iy], plan_id, category, has_pd, w = w_iy[iy],
+plans <- pr[, .(county_fips, year = iy_year[iy], plan_id, category, has_pd,
+                dental, eyewear, hearing, w = w_iy[iy],
                 mc = mean_cost, vc = var_cost, placed = !is_default)]
 plans[, phi_w := po_base$phi_w]
 plans <- plans[placed == TRUE]
 plans <- plans[, .(Phi = sum(phi_w), mc = sum(w * mc) / sum(w), vc = sum(w * vc) / sum(w),
-                   bene_years = .N), by = .(county_fips, year, plan_id, category, has_pd)]
+                   bene_years = .N),
+               by = .(county_fips, year, plan_id, category, has_pd, dental, eyewear, hearing)]
 plans <- plans[bene_years >= 11]
-pairs <- plans[plans, on = .(county_fips, year, category, has_pd), allow.cartesian = TRUE,
+pairs <- plans[plans, on = .(county_fips, year, category, has_pd, dental, eyewear, hearing),
+               allow.cartesian = TRUE,
                nomatch = NULL]
 pairs <- pairs[plan_id != i.plan_id & mc <= i.mc & vc <= i.vc & (mc < i.mc | vc < i.vc)]
 pairs[, ratio := Phi / i.Phi]

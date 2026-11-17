@@ -34,3 +34,4 @@ source("analysis/4-estimate-mle.R")                # theta_hat
 source("analysis/5-fit-diagnostics.R")             # observed vs predicted
 source("analysis/6-standard-errors.R")             # clustered sandwich SEs
 source("analysis/7-counterfactual.R")              # counterfactuals, steering
+source("analysis/8-search-cost-check.R")           # search cost paid vs perceived gain

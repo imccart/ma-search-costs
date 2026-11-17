@@ -382,6 +382,43 @@ extract_drug <- function(year) {
 
 
 # ---------------------------------------------------------------------------
+# B16-B18: Supplemental dental, eyewear, hearing aids
+# ---------------------------------------------------------------------------
+
+# Offered = covered as a mandatory supplemental benefit (yn 1 = yes; amo 2 = mandatory,
+# 3 = optional, i.e. bought separately). A benefit with no amo fields filled is mandatory.
+read_supp <- function(year, filename, yn, amo, name) {
+  df <- read_pbp(year, filename, c(yn, amo))
+  if (is.null(df)) return(NULL)
+  for (col in c(yn, amo)) {
+    if (!(col %in% names(df))) df[[col]] <- NA_character_
+  }
+  df %>%
+    mutate(n_mand = rowSums(across(all_of(amo), ~ .x %in% "2")),
+           n_set  = rowSums(across(all_of(amo), ~ !is.na(.x))),
+           !!name := as.integer(.data[[yn]] %in% "1" & (n_mand > 0 | n_set == 0))) %>%
+    select(pbp_a_hnumber, pbp_a_plan_identifier, segment_id, year, all_of(name))
+}
+
+extract_supplemental <- function(year) {
+  dental <- read_supp(year, "pbp_b16_dental.txt", "pbp_b16b_bendesc_yn",
+                      paste0("pbp_b16b_bendesc_amo_", c("es", "ds", "rs", "epe", "poo")),
+                      "dental_comp")
+  eyewear <- read_supp(year, "pbp_b17_eye_exams_wear.txt", "pbp_b17b_bendesc_yn",
+                       paste0("pbp_b17b_bendesc_amo_", c("cl", "egs", "egi", "egf", "upg")),
+                       "eyewear")
+  hearing <- read_supp(year, "pbp_b18_hearing_exams_aids.txt", "pbp_b18b_bendesc_yn",
+                       paste0("pbp_b18b_bendesc_amo_", c("at", "ie", "oe", "ote")),
+                       "hearing_aids")
+  if (is.null(dental) || is.null(eyewear) || is.null(hearing)) return(NULL)
+  keys <- c("pbp_a_hnumber", "pbp_a_plan_identifier", "segment_id", "year")
+  dental %>%
+    full_join(eyewear, by = keys, relationship = "one-to-one") %>%
+    full_join(hearing, by = keys, relationship = "one-to-one")
+}
+
+
+# ---------------------------------------------------------------------------
 # Main: Loop years, extract all components, join, and write
 # ---------------------------------------------------------------------------
 
@@ -399,6 +436,7 @@ results <- map(years, function(yr) {
   phys  <- extract_physician(yr)
   op    <- extract_outpatient(yr)
   drug  <- extract_drug(yr)
+  supp  <- extract_supplemental(yr)
 
   if (is.null(sec_d)) {
     message("  Skipping year ", yr, " — no Section D data")
@@ -414,6 +452,7 @@ results <- map(years, function(yr) {
   if (!is.null(phys)) out <- left_join(out, phys,  by = join_keys)
   if (!is.null(op))   out <- left_join(out, op,    by = join_keys)
   if (!is.null(drug)) out <- left_join(out, drug,  by = join_keys)
+  if (!is.null(supp)) out <- left_join(out, supp,  by = join_keys, relationship = "one-to-one")
 
   out
 })

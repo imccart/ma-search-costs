@@ -24,7 +24,8 @@ hi["b0"] <- 4
 if (!file.exists(progress_path)) {
   # Starting values for utility: conditional logit with every option considered
   cl_pair <- md$src$pair
-  cl_X <- cl_pair[, utility_design(prem, oop, star, has_pd, category, parent, is_tm, is_inc)]
+  cl_X <- cl_pair[, utility_design(prem, oop, star, has_pd, category, parent, is_tm, is_inc,
+                                   dental, eyewear, hearing)]
   cl_g <- cl_pair[, iy]
   cl_w <- md$src$iy[, w]
   cl_ch <- cl_pair[, which(is_chosen)]
